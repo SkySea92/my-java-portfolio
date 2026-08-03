@@ -1,0 +1,87 @@
+Hier ist eine schrittweise Anleitung, wie du das Projekt umsetzen kannst, ohne dir direkt die Lösung vorwegzunehmen.
+
+### 1. **Projekt Setup und Grundlagen**
+   - **Projekt erstellen:** Erstelle ein neues Java-Projekt in deiner IDE (z. B. IntelliJ, Eclipse).
+   - **01_Java_Beginning.C_Classes_Excercises.Java_Exceptions.Excercise_1.C_Classes_Excercises.Java_Exceptions.Excercise_2.Main-Klasse:** Erstelle eine Hauptklasse, z. B. `Ratespiel`, in der du die `main`-Methode definierst.
+
+### 2. **Zufallszahl generieren**
+   - **Zufallszahl:** Verwende die Klasse `Random` aus dem Paket `java.util`, um eine Zufallszahl zu generieren.
+        Entscheide, in welchem Bereich die Zahl liegen soll (z. B. zwischen 1 und 100).
+
+   - **Speichern der Zahl:** Speichere die generierte Zufallszahl in einer Variablen, die du später im Programm verwendest.
+
+### 3. **Benutzereingabe**
+   - **Scanner verwenden:** Verwende die `Scanner`-Klasse, um Benutzereingaben von der Konsole zu lesen.
+   - **Eingabeaufforderung:** Zeige dem Benutzer eine Aufforderung an, eine Zahl einzugeben, und speichere die Eingabe in einer Variablen.
+
+### 4. **Vergleich der Eingabe mit der Zufallszahl**
+   - **Vergleich:** Implementiere eine Logik, die die eingegebene Zahl mit der generierten Zufallszahl vergleicht.
+   - **Feedback geben:** Wenn die Zahl falsch ist, gib dem Benutzer Hinweise, ob die gesuchte Zahl höher oder niedriger ist.
+
+### 5. **Schleifen verwenden**
+   - **Schleife für das Spiel:** Verwende eine Schleife, um den Benutzer solange raten zu lassen, bis die richtige Zahl gefunden wurde.
+   - **Versuche zählen:** Optional kannst du die Anzahl der Versuche zählen und am Ende anzeigen.
+
+### 6. **Spiel beenden und erneut starten**
+   - **Gewinnmeldung:** Wenn der Benutzer die richtige Zahl errät, gib eine Glückwunschmeldung aus.
+   - **Neustart anbieten:** Frage den Benutzer, ob er das Spiel erneut spielen möchte. Wenn ja, sollte das Programm neu starten.
+
+### 7. **Zusätzliche Herausforderungen (Optional)**
+   - **Schwierigkeitsstufen:** Füge eine Auswahl für Schwierigkeitsstufen hinzu (z. B. leicht, mittel, schwer), die den Bereich der Zufallszahl bestimmt.
+   - **Timer:** Implementiere einen Timer, der misst, wie lange der Benutzer für das Erraten der Zahl benötigt.
+   - **Punktesystem:** Entwickle ein Punktesystem, das Punkte basierend auf der Anzahl der Versuche und der benötigten Zeit vergibt.
+
+### 8. **Testen und Debuggen**
+   - **Testen:** Teste dein Programm gründlich, um sicherzustellen, dass es in allen Fällen richtig funktioniert.
+   - **Fehlerbehebung:** Behebe eventuelle Fehler, die während des Testens auftreten.
+
+### 9. **Dokumentation und Benutzerhandbuch**
+   - **Dokumentation:** Schreibe eine Dokumentation, die den Code und seine Funktionsweise erklärt.
+   - **Benutzerhandbuch:** Erstelle ein Benutzerhandbuch, das beschreibt, wie man das Spiel spielt und welche Funktionen es bietet.
+
+### Beispiel für die Umsetzung eines einfachen Teils:
+Hier ist ein kleiner Beispielcode, um dir zu zeigen, wie du eine Zufallszahl generierst und den Benutzer zur Eingabe aufforderst:
+
+```java
+-------------------------------------------------------------------------------------------------------------------------------------
+import java.util.Random;
+import java.util.Scanner;
+
+public class Ratespiel {
+    public static void main(String[] args) {
+        Random random = new Random();
+        int zufallsZahl = random.nextInt(100) + 1;  // Generiert eine Zahl zwischen 1 und 100
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Willkommen zum Ratespiel!");
+        System.out.println("Ich habe eine Zahl zwischen 1 und 100 gewählt. Kannst du sie erraten?");
+
+        int versuch = 0;
+        boolean gewonnen = false;
+
+        while (!gewonnen) {
+            System.out.print("Gib deine Vermutung ein: ");
+            int benutzerEingabe = scanner.nextInt();
+            versuch++;
+
+            if (benutzerEingabe < zufallsZahl) {
+                System.out.println("Die Zahl ist größer. Versuche es erneut.");
+            } else if (benutzerEingabe > zufallsZahl) {
+                System.out.println("Die Zahl ist kleiner. Versuche es erneut.");
+            } else {
+                System.out.println("Glückwunsch! Du hast die Zahl " + zufallsZahl + " nach " + versuch + " Versuchen erraten.");
+                gewonnen = true;
+            }
+        }
+
+        scanner.close();
+    }
+}
+-------------------------------------------------------------------------------------------------------------------------------------
+```
+
+### Weitere Schritte
+- Implementiere das gesamte Spiel gemäß den oben genannten Schritten.
+- Füge zusätzliche Funktionen wie Timer oder Schwierigkeitsstufen hinzu, wenn du die Grundlagen gemeistert hast.
+
+Diese Anleitung hilft dir dabei, das Spiel schrittweise zu entwickeln und gleichzeitig dein Verständnis für Java zu vertiefen.

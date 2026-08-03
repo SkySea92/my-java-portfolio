@@ -1,0 +1,127 @@
+# Benutzerhandbuch für das Temperaturkonverter-Projekt
+
+## Übersicht
+
+Das `Temperaturkonverter`-Programm ist ein einfaches Java-Tool, das es dem Benutzer ermöglicht, Temperaturen zwischen Celsius und Fahrenheit zu konvertieren. Der Benutzer kann wählen, welche Konvertierung durchgeführt werden soll, und gibt anschließend die Temperatur zur Berechnung ein. Das Programm gibt das Ergebnis in der ausgewählten Einheit aus und bietet eine Möglichkeit, eine weitere Berechnung durchzuführen oder das Programm zu beenden.
+
+## Systemanforderungen
+
+- Java Runtime Environment (JRE) 8 oder höher
+- Ein Terminal oder eine Kommandozeile für die Eingabeaufforderungen
+
+## Funktionen
+
+1. **Temperaturkonvertierung**
+   - **Celsius zu Fahrenheit**
+   - **Fahrenheit zu Celsius**
+
+2. **Eingabefehlerbehandlung**
+   - Handhabung von ungültigen Eingaben (nicht-numerische Werte und Werte außerhalb des gültigen Bereichs)
+
+3. **Formatierte Ausgabe**
+   - Das Ergebnis wird auf eine Dezimalstelle genau formatiert.
+
+## Programmablauf
+
+1. **Start des Programms**
+   - Nach dem Start des Programms wird der Benutzer gefragt, welche Konvertierung er durchführen möchte.
+
+2. **Auswahl der Konvertierung**
+   - Der Benutzer gibt die Zahl `1` für Celsius zu Fahrenheit oder `2` für Fahrenheit zu Celsius ein.
+
+3. **Eingabe der Temperatur**
+   - Der Benutzer gibt die Temperatur zur Umrechnung ein.
+
+4. **Ausgabe des Ergebnisses**
+   - Das Ergebnis der Konvertierung wird auf dem Bildschirm angezeigt.
+
+5. **Fortsetzung oder Beendigung**
+   - Nach der Berechnung wird das Programm beendet oder eine weitere Berechnung angeboten.
+
+   -------------------------------------------------
+
+## Schritt-für-Schritt-Anleitung
+
+### 1. Programmstart
+
+- Das Programm wird gestartet, und die folgende Eingabeaufforderung wird angezeigt:
+
+  ```
+  Welche Konvertierung möchten Sie eingeben?
+
+  1. Celsius zu Fahrenheit
+  2. Fahrenheit zu Celsius
+
+  Bitte geben Sie als Option die Zahl (1 oder 2) ein:
+  ```
+
+### 2. Auswahl der Konvertierung
+
+- Geben Sie `1` ein, wenn Sie von Celsius nach Fahrenheit konvertieren möchten.
+- Geben Sie `2` ein, wenn Sie von Fahrenheit nach Celsius konvertieren möchten.
+
+- **Beispiel:**
+  - Eingabe: `1`
+  - Ausgabe: „Sie haben die Option (1. Celsius zu Fahrenheit) ausgewählt.“
+
+### 3. Eingabe der Temperatur
+
+- Geben Sie die Temperatur ein, die Sie konvertieren möchten.
+
+- **Beispiel:**
+  - Eingabe: `25` (für Celsius) oder `77` (für Fahrenheit)
+
+### 4. Anzeige des Ergebnisses
+
+- Das Programm berechnet die Umrechnung und gibt das Ergebnis formatiert auf eine Dezimalstelle genau aus.
+
+- **Beispiel:**
+  - Ausgabe: „Das Ergebnis in Fahrenheit lautet: 77.0“ (für die Eingabe von 25 Celsius)
+  - Ausgabe: „Das Ergebnis in Celsius lautet: 25.0“ (für die Eingabe von 77 Fahrenheit)
+
+### 5. Beendigung oder Fortsetzung
+---------------------------------------------------------------------
+- Nach der Berechnung wird das Programm beendet.
+
+- **Hinweis:** Der Code enthält derzeit keine Option für eine weitere Berechnung. Falls gewünscht, könnte diese Funktion hinzugefügt werden.
+
+## Fehlerbehandlung
+
+- **Ungültige Eingabe (nicht-numerisch):**
+  - Das Programm gibt eine Fehlermeldung aus, wenn der Benutzer keine gültige Zahl eingibt.
+  - Beispielausgabe: „Ungültige Eingabe. Bitte geben Sie eine gültige Zahl ein.“
+
+- **Ungültige Auswahl:**
+  - Das Programm gibt eine Fehlermeldung aus, wenn der Benutzer eine Zahl außerhalb des Bereichs 1-2 eingibt.
+  - Beispielausgabe: „Bitte wählen Sie eine gültige Option zwischen 1 und 2.“
+--------------------------------------------------------------
+## Beispiele
+
+### Beispiel 1: Celsius zu Fahrenheit
+
+- **Eingabe:**
+  - Auswahl: `1`
+  - Temperatur: `25`
+- **Ausgabe:**
+  - „Das Ergebnis in Fahrenheit lautet: 77.0“
+
+### Beispiel 2: Fahrenheit zu Celsius
+
+- **Eingabe:**
+  - Auswahl: `2`
+  - Temperatur: `77`
+- **Ausgabe:**
+  - „Das Ergebnis in Celsius lautet: 25.0“
+--------------------------------------------------------------------------
+## Zusammenfassung
+
+Das `Temperaturkonverter`-Programm ist ein praktisches Werkzeug zur Umrechnung von Temperaturen zwischen Celsius und Fahrenheit.
+ Es bietet einfache und verständliche Eingabeaufforderungen und gibt die konvertierten Temperaturen formatiert aus.
+  Das Programm ist robust gegenüber ungültigen Eingaben und sorgt für eine fehlerfreie Ausführung, sofern die Benutzereingaben gültig sind.
+
+---
+
+Dieses Benutzerhandbuch sollte alle wesentlichen Informationen enthalten,
+ die für die Nutzung und das Verständnis des Programms erforderlich sind.
+
+  Es beschreibt den Ablauf, die Funktionen und wie man mögliche Fehlerbehandlungen versteht.

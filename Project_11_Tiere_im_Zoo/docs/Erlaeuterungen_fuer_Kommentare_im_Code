@@ -1,0 +1,54 @@
+### **Erläuterungen für Kommentare im Code:**
+
+1. **Tier.java (Allgemeine Klasse für Tiere)**
+
+   - Die `Tier`-Klasse definiert grundlegende Eigenschaften (`Name`, `Alter`, `Farbe`, `Gewicht`), die für alle Tiere gelten.
+   - Der Konstruktor `Tier()` initialisiert diese Eigenschaften mit den übergebenen Werten.
+
+   - Die Methode `lautGeben()` gibt eine allgemeine Nachricht aus, dass das Tier ein Geräusch macht.
+   - Die Methode `zeigeInfo()` gibt eine textuelle Beschreibung der Eigenschaften des Tieres zurück.
+
+   - In der `main()`-Methode wird eine Liste von `Tier`-Objekten erstellt, die verschiedene Tierarten (Hund, Katze, Vogel) enthält.
+        Diese Tiere werden dann durch eine Schleife iteriert, wobei ihre Lautäußerungen und Informationen ausgegeben werden.
+
+   - Der auskommentierte Code stellt eine alternative Möglichkeit dar, die Tiere direkt zu bearbeiten, ohne eine Liste zu verwenden.
+
+
+
+2. **Hund.java (Unterklasse von Tier für den Hund)**
+
+   - Die `Hund`-Klasse erbt von der `Tier`-Klasse und überschreibt die Methode `lautGeben()`,
+    um den spezifischen Laut für einen Hund ("Wuff Wuff") auszugeben.
+
+   - Der Konstruktor ruft den Konstruktor der `Tier`-Klasse auf, um die gemeinsamen Eigenschaften zu initialisieren.
+
+
+
+3. **Katze.java (Unterklasse von Tier für die Katze)**
+
+   - Die `Katze`-Klasse erbt ebenfalls von der `Tier`-Klasse und überschreibt die Methode `lautGeben()`,
+    um den spezifischen Laut für eine Katze ("miao miao") auszugeben.
+
+   - Der Konstruktor übernimmt die allgemeinen Eigenschaften vom `Tier`-Konstruktor.
+
+
+
+4. **Vogel.java (Unterklasse von Tier für den Vogel)**
+
+   - Die `Vogel`-Klasse erbt von der `Tier`-Klasse und überschreibt die Methode `lautGeben()`,
+    um den spezifischen Laut eines Vogels ("EEEII") auszugeben.
+
+   - Der Konstruktor übernimmt die allgemeinen Eigenschaften vom `Tier`-Konstruktor.
+
+
+
+5. **Auskommentierter Code in `main()`**
+
+   - Der auskommentierte Code stellt eine Alternative zur Verwendung einer `ArrayList` dar.
+    Anstatt eine Liste zu verwenden, werden die Tiere direkt erstellt und ihre Methoden (`lautGeben()` und `zeigeInfo()`) nacheinander aufgerufen.
+
+   - Diese Variante ist weniger flexibel, da sie nicht die Möglichkeit bietet, eine beliebige Anzahl von Tieren hinzuzufügen oder zu iterieren,
+    aber sie zeigt eine einfache Möglichkeit, mit Objekten direkt zu arbeiten.
+
+---
+

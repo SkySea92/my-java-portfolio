@@ -1,0 +1,51 @@
+# Benutzerhandbuch: Summe A + B
+
+## 1. Einführung
+Willkommen zu "Summe A + B"! Dieses Programm ermöglicht es Ihnen, schnell und einfach die Summe zweier ganzer Zahlen zu berechnen.
+----------------------------------------------------------------------------------------------------------------------------------------------
+## 2. Systemanforderungen
+- Java Runtime Environment (JRE) muss auf Ihrem Computer installiert sein.
+----------------------------------------------------------------------------------------------------------------------------------------------
+## 3. Programmstart
+1. Öffnen Sie eine Kommandozeile oder Terminal.
+2. Navigieren Sie zum Verzeichnis, in dem sich die `Summe_A_und_B.class`-Datei befindet.
+3. Führen Sie den Befehl `java Summe_A_und_B` aus.
+----------------------------------------------------------------------------------------------------------------------------------------------
+## 4. Benutzung des Programms
+
+### 4.1 Programmablauf
+1. Nach dem Start sehen Sie eine Begrüßungsnachricht und eine kurze Erklärung des Programms.
+2. Sie werden aufgefordert, die erste Zahl einzugeben.
+3. Danach werden Sie gebeten, die zweite Zahl einzugeben.
+4. Das Programm berechnet die Summe und zeigt Ihnen das Ergebnis an.
+
+### 4.2 Eingaberichtlinien
+- Geben Sie nur ganze Zahlen ein.
+- Verwenden Sie keine Dezimalzahlen oder Buchstaben.
+- Drücken Sie nach jeder Eingabe die Enter-Taste.
+
+### 4.3 Beispiel einer Programmausführung
+```
+Willkommen zu dem Programm
+
+! Summe A + B !
+
+Das Programm dass sie benutzen ermöglicht es Ihnen zwei Zahlen zu summieren.
+
+Sie werden erst gebeten die erste Zahl einzugeben und im Nachhinein werden Sie gebeten die zweite Zahl einzugeben.
+
+Das Ergebnis dieser zwei Zahlen als wird als summe wieder zurückgegeben.
+
+Bitte geben Sie ihre 1 Zahl ein: 5
+
+Bitte geben Sie ihre 2 Zahl ein: 7
+
+Die Summe von 5 und 7 ist: 12
+```
+----------------------------------------------------------------------------------------------------------------------------------------------
+## 5. Fehlerbehebung
+- Wenn Sie eine Fehlermeldung erhalten, stellen Sie sicher, dass Sie nur ganze Zahlen eingegeben haben.
+- Bei anhaltenden Problemen überprüfen Sie, ob Java korrekt auf Ihrem System installiert ist.
+----------------------------------------------------------------------------------------------------------------------------------------------
+## 6. Kontakt
+Bei Fragen oder Anregungen wenden Sie sich bitte an den Entwickler des Programms.

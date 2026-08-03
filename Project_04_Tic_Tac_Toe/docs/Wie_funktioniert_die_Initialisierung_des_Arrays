@@ -1,0 +1,174 @@
+public void initializeBoard() {
+    for(int i = 0; i < 3; i ++) {
+        for (int j = 0; j < 3; j++) {
+            board[i][j] = ' ';
+        }
+    }
+}
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+Ich versuche das in meinem Kopf wie es weil darzustellen wie jeder Zeile und Spalte quasi mit Leerzeichen ausgefüllt
+ wird wer mir bei der ersten schleife durchgehen wäre die Zeile(i)  0 und die Spalte (j) auch 0.
+
+' '
+----------------------------------------------------------------------------------------------------------------------------------------
+bei i = 1, j = 1
+' '
+    ' '
+------------------------------------------------------------------------------------------------------------------------------------------
+bei i = 2, j = 2
+'  '
+      '  '
+            ' '
+?
+
+Die Leerzeichen werden doch nur diagonal ausgefüllt oder?
+----------------------------------------------------------------------------------------------------------------------------
+
+Das ist eine gute Frage! Es sieht so aus, als ob du dir die Iteration der Schleifen ein bisschen missverständlich vorstellst.
+ Tatsächlich füllt die Methode `initializeBoard()` das gesamte 3x3-Array **komplett** mit Leerzeichen (`' '`) aus, nicht nur die Diagonale.
+  Lass uns das genauer betrachten:
+
+
+### **Wie funktioniert die Initialisierung des Arrays?**
+
+Die Methode durchläuft jede Position im 3x3-Array. Hier ist, wie das passiert:
+
+- **Erste Schleife (`i`)**: Steht für die Zeilen des Arrays. Sie geht von 0 bis 2 (drei Zeilen).
+- **Zweite Schleife (`j`)**: Steht für die Spalten des Arrays. Sie geht ebenfalls von 0 bis 2 (drei Spalten).
+
+Für jede Kombination von Zeilen- und Spaltenindizes wird das jeweilige Feld (`board[i][j]`) mit einem Leerzeichen (`' '`) befüllt.
+
+### **Schritt für Schritt: Was passiert bei jedem Schleifendurchlauf?**
+
+#### **1. Durchlauf: i = 0**
+- **j = 0:** `board[0][0] = ' '`
+  → Erste Zeile, erste Spalte: `board[0][0]`
+- **j = 1:** `board[0][1] = ' '`
+  → Erste Zeile, zweite Spalte: `board[0][1]`
+- **j = 2:** `board[0][2] = ' '`
+  → Erste Zeile, dritte Spalte: `board[0][2]`
+
+**Das Ergebnis nach dem ersten Durchlauf der äußeren Schleife (i = 0):**
+
+```
+----------------------------------------------------------------------------------------------------------------------------
+
+' ' ' ' ' '
+
+----------------------------------------------------------------------------------------------------------------------------
+```
+
+#### **2. Durchlauf: i = 1**
+- **j = 0:** `board[1][0] = ' '`
+  → Zweite Zeile, erste Spalte: `board[1][0]`
+- **j = 1:** `board[1][1] = ' '`
+  → Zweite Zeile, zweite Spalte: `board[1][1]`
+- **j = 2:** `board[1][2] = ' '`
+  → Zweite Zeile, dritte Spalte: `board[1][2]`
+
+**Das Ergebnis nach dem zweiten Durchlauf der äußeren Schleife (i = 1):**
+
+```
+----------------------------------------------------------------------------------------------------------------------------
+
+' ' ' ' ' '
+' ' ' ' ' '
+
+----------------------------------------------------------------------------------------------------------------------------
+```
+
+#### **3. Durchlauf: i = 2**
+- **j = 0:** `board[2][0] = ' '`
+  → Dritte Zeile, erste Spalte: `board[2][0]`
+- **j = 1:** `board[2][1] = ' '`
+  → Dritte Zeile, zweite Spalte: `board[2][1]`
+- **j = 2:** `board[2][2] = ' '`
+  → Dritte Zeile, dritte Spalte: `board[2][2]`
+
+**Das Ergebnis nach dem dritten Durchlauf der äußeren Schleife (i = 2):**
+
+```
+----------------------------------------------------------------------------------------------------------------------------
+
+' ' ' ' ' '
+' ' ' ' ' '
+' ' ' ' ' '
+
+----------------------------------------------------------------------------------------------------------------------------
+```
+
+### **Visualisierung des Arrays nach der Initialisierung**
+
+Nach Abschluss beider Schleifen sieht dein `board`-Array so aus:
+
+```
+----------------------------------------------------------------------------------------------------------------------------
+
+' ' ' ' ' '
+' ' ' ' ' '
+' ' ' ' ' '
+
+----------------------------------------------------------------------------------------------------------------------------
+```
+
+Jede Zeile ist mit drei Leerzeichen gefüllt, und es gibt drei Zeilen. Das bedeutet, dass das gesamte 3x3-Feld komplett leer ist.
+ Es wird also **nicht** nur diagonal gefüllt, sondern jedes Feld im 3x3-Raster erhält ein Leerzeichen.
+
+### **Zusammenfassung**
+
+- Die äußere Schleife (`i`) bewegt sich durch die Zeilen des Arrays.
+- Die innere Schleife (`j`) bewegt sich durch die Spalten des Arrays.
+- Jede Kombination von `i` und `j` (also jede Position im Raster) wird mit einem Leerzeichen gefüllt.
+
+Auf diese Weise wird das gesamte Spielfeld vorbereitet und ist bereit für das Tic-Tac-Toe-Spiel.
+-------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------
+Die Schleifen laufen nicht so, dass die innere Schleife (`j`) dreimal ausgeführt wird und die äußere Schleife (`i`) nur einmal.
+
+ Stattdessen funktioniert es so, dass die äußere Schleife (`i`) *jede* Zeile durchläuft, und für jede Zeile wird die innere Schleife (`j`) durchlaufen,
+  um alle Spalten in dieser Zeile zu durchlaufen.
+
+Hier ist ein genauerer Blick auf das Verhalten der Schleifen:
+
+1. **Die äußere Schleife (`i`)**:
+   - Diese Schleife geht durch die **Zeilen** des Arrays.
+   - Sie startet bei `i = 0` und erhöht `i` in jedem Durchlauf bis zu `i = 2`.
+   - Die Schleife läuft insgesamt **dreimal** (einmal für jede Zeile des Arrays).
+
+2. **Die innere Schleife (`j`)**:
+   - Diese Schleife geht durch die **Spalten** des Arrays.
+   - Für jeden Wert von `i` (also für jede Zeile) startet `j` bei 0 und erhöht `j` in jedem Durchlauf bis zu `j = 2`.
+   - Die Schleife läuft ebenfalls **dreimal** (einmal für jede Spalte in der aktuellen Zeile).
+
+### Beispiel: Ablauf der Schleifen
+
+- **Erster Durchlauf der äußeren Schleife (`i = 0`):**
+  - `j = 0`: Füllt `board[0][0]`
+  - `j = 1`: Füllt `board[0][1]`
+  - `j = 2`: Füllt `board[0][2]`
+  - **Nach diesem Durchlauf** ist die erste Zeile des Arrays vollständig mit Leerzeichen gefüllt.
+
+- **Zweiter Durchlauf der äußeren Schleife (`i = 1`):**
+  - `j = 0`: Füllt `board[1][0]`
+  - `j = 1`: Füllt `board[1][1]`
+  - `j = 2`: Füllt `board[1][2]`
+  - **Nach diesem Durchlauf** ist die zweite Zeile des Arrays vollständig mit Leerzeichen gefüllt.
+
+- **Dritter Durchlauf der äußeren Schleife (`i = 2`):**
+  - `j = 0`: Füllt `board[2][0]`
+  - `j = 1`: Füllt `board[2][1]`
+  - `j = 2`: Füllt `board[2][2]`
+  - **Nach diesem Durchlauf** ist die dritte Zeile des Arrays vollständig mit Leerzeichen gefüllt.
+
+### Gesamtverhalten:
+
+- **Für jede Zeile (`i = 0`, `i = 1`, `i = 2`)** durchläuft die innere Schleife **alle Spalten (`j = 0`, `j = 1`, `j = 2`)**.
+- Insgesamt füllt das Programm damit **alle Felder im 3x3-Array**.
+
+Der Grund, warum die innere Schleife dreimal pro Durchlauf der äußeren Schleife läuft,
+ liegt darin, dass jedes Element in einer Zeile (also jede Spalte) durchlaufen und gefüllt werden muss.
+
+  Die äußere Schleife sorgt dafür, dass alle Zeilen durchlaufen werden, und die innere Schleife sorgt dafür,
+   dass innerhalb jeder Zeile alle Spalten durchlaufen werden.

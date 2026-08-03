@@ -1,0 +1,60 @@
+**Benutzerhandbuch für Projekt 1: Taschenrechner**
+
+---
+
+### 1. Einleitung
+Dieses Programm ist ein einfacher Taschenrechner, der die Grundrechenarten Addition, Subtraktion, Multiplikation und Division ausführt. Der Benutzer kann zwei Zahlen eingeben und eine der vier Rechenoperationen auswählen.
+
+### 2. Voraussetzungen
+- Java Runtime Environment (JRE) muss auf dem Computer installiert sein, um das Programm auszuführen.
+- Das Programm läuft in der Konsole (Terminal/Command Prompt).
+
+### 3. Verwendung des Taschenrechners
+
+#### 3.1 Starten des Programms
+- Führen Sie das Programm über die Konsole aus:
+  ```
+  java Taschenrechner
+  ```
+
+#### 3.2 Eingabeaufforderungen
+Nach dem Start des Programms wird der Benutzer durch eine Reihe von Eingabeaufforderungen geführt:
+
+1. **Menü zur Auswahl der Rechenoperation:**
+   - Das Programm zeigt ein Menü an, in dem der Benutzer die gewünschte Rechenoperation auswählen kann.
+   - Die verfügbaren Optionen sind:
+     - `1` für Addition
+     - `2` für Subtraktion
+     - `3` für Multiplikation
+     - `4` für Division
+   - Der Benutzer muss eine Zahl (1-4) eingeben, um die gewünschte Operation auszuwählen.
+
+2. **Eingabe der Zahlen:**
+   - Der Benutzer wird aufgefordert, zwei Zahlen einzugeben, die für die ausgewählte Operation verwendet werden.
+   - Diese Zahlen können Dezimalzahlen sein (z.B. 3.5, 7.8).
+
+3. **Ergebnisanzeige:**
+   - Nachdem der Benutzer die Zahlen eingegeben hat, berechnet das Programm das Ergebnis und zeigt es auf dem Bildschirm an.
+   - Beispiel:
+     - Wenn der Benutzer `1` für Addition auswählt und die Zahlen `5` und `10` eingibt, wird das Ergebnis `15` angezeigt.
+
+4. **Besondere Hinweise:**
+   - **Division durch Null:** Falls der Benutzer versucht, eine Division durch Null durchzuführen, gibt das Programm eine Fehlermeldung aus und fordert zur erneuten Eingabe auf.
+
+### 4. Fehlermeldungen und Problemlösungen
+
+- **Ungültige Eingabe:** Falls der Benutzer eine ungültige Auswahl trifft (z.B. eine Zahl außerhalb von 1-4), zeigt das Programm eine entsprechende Fehlermeldung an und fordert zur erneuten Eingabe auf.
+- **Nicht numerische Eingabe:** Falls der Benutzer anstelle einer Zahl einen Buchstaben oder ein anderes Zeichen eingibt, wird eine Fehlermeldung angezeigt und das Programm fordert zur erneuten Eingabe auf.
+
+### 5. Beenden des Programms
+
+- Das Programm endet automatisch nach der Berechnung einer Rechenoperation.
+- Um das Programm manuell zu beenden, schließen Sie einfach das Konsolenfenster oder drücken Sie `Strg+C` in der Konsole.
+
+---
+
+### 6. Support
+Für weitere Hilfe oder Fehlermeldungen wenden Sie sich bitte an den Entwickler oder besuchen Sie die Dokumentationsseite Ihres Projekts.
+
+---
+

@@ -1,0 +1,163 @@
+## **Benutzerhandbuch für das Fahrzeug-Management-System**
+
+
+### **1. Einführung**
+Das **Fahrzeug-Management-System** wurde entwickelt, um verschiedene Fahrzeugtypen zu verwalten,
+ die auf abstrakter Klassen- und Interface-Konzepte in Java basieren.
+
+  Das System nutzt **Abstraktion** durch die Verwendung einer abstrakten Klasse und eines Interfaces,
+   um eine einheitliche Struktur für Fahrzeuge zu schaffen und gleichzeitig spezifische Eigenschaften für unterschiedliche Fahrzeugtypen zu definieren.
+
+Das System unterstützt die Verwaltung von Fahrzeugen wie **Autos** und **Motorrädern**,
+ wobei jeder Fahrzeugtyp seine eigenen spezifischen Merkmale und Methoden hat.
+
+
+
+### **2. Systemanforderungen**
+- **Java Version**: 8 oder höher
+- **Entwicklungsumgebung**: IDE wie IntelliJ IDEA, Eclipse oder NetBeans
+- **Betriebssystem**: Plattformübergreifend (Windows, Mac OS, Linux)
+
+
+
+### **3. Installation**
+1. **Java installieren**: Stellen Sie sicher, dass Java 8 oder eine höhere Version auf Ihrem Computer installiert ist.
+ Sie können Java von der offiziellen [Oracle-Website](https://www.oracle.com/java/technologies/javase-jdk8-downloads.html) herunterladen.
+
+2. **Projektdateien herunterladen**: Erstellen Sie ein neues Java-Projekt in Ihrer bevorzugten Entwicklungsumgebung
+ und fügen Sie die folgenden Dateien hinzu:
+
+   - `Fahrzeug.java`
+   - `Auto.java`
+   - `Motorrad.java`
+   - `Antrieb.java`
+
+
+
+3. **Code ausführen**: Sobald alle Dateien hinzugefügt sind, können Sie die `Fahrzeug.java` Datei ausführen, um das Programm zu starten.
+
+
+### **4. Funktionsweise des Systems**
+
+Das System umfasst mehrere wichtige Komponenten, darunter die abstrakte Klasse `Fahrzeug`,
+ das Interface `Antrieb`, sowie die Klassen `Auto` und `Motorrad`.
+
+  Jede dieser Komponenten hat spezifische Aufgaben, die im Folgenden beschrieben werden:
+
+#### **4.1. Die abstrakte Klasse `Fahrzeug`**
+
+- **Eigenschaften**:
+  - `Marke`: Die Marke des Fahrzeugs (z.B. BMW, Mercedes).
+  - `Modell`: Das Modell des Fahrzeugs (z.B. 3er, SSA).
+  - `Baujahr`: Das Jahr, in dem das Fahrzeug gebaut wurde.
+
+
+- **Methoden**:
+  - `zeigeDetails()`: Eine abstrakte Methode, die in den Unterklassen (z.B. `Auto`, `Motorrad`) implementiert wird, um die Details des Fahrzeugs anzuzeigen.
+  - `starteFahrzeug()`: Eine Methode, die für alle Fahrzeuge gleich ist und anzeigt, dass das Fahrzeug gestartet wurde.
+
+
+#### **4.2. Das Interface `Antrieb`**
+
+- **Methoden**:
+  - `getAntriebsart()`: Diese Methode gibt die Antriebsart des Fahrzeugs zurück.
+        Sie hat eine Standardimplementierung, die "Unbekannt" zurückgibt, aber in den konkreten Fahrzeugklassen überschrieben wird,
+            um spezifische Antriebsarten wie "Benzin" oder "Diesel" zu definieren.
+
+
+#### **4.3. Die Klasse `Auto`**
+
+- **Eigenschaften**:
+  - `anzahlSitze`: Gibt die Anzahl der Sitze im Auto an.
+
+- **Methoden**:
+  - `zeigeDetails()`: Zeigt die Details des Autos an, einschließlich Marke, Modell, Baujahr und Anzahl der Sitze.
+  - `getAntriebsart()`: Überschreibt die Methode aus dem Interface `Antrieb` und gibt die Antriebsart des Autos zurück (z.B. "Benzin").
+
+
+#### **4.4. Die Klasse `Motorrad`**
+
+- **Eigenschaften**:
+  - `zylinder`: Gibt die Anzahl der Zylinder im Motorrad an.
+
+- **Methoden**:
+  - `zeigeDetails()`: Zeigt die Details des Motorrads an, einschließlich Marke, Modell, Baujahr und Anzahl der Zylinder.
+  - `getAntriebsart()`: Überschreibt die Methode aus dem Interface `Antrieb` und gibt die Antriebsart des Motorrads zurück (z.B. "Diesel").
+
+
+### **5. Beispiel für die Verwendung**
+
+
+#### **5.1. Hauptprogramm**
+
+Das Hauptprogramm (`main` Methode der `Fahrzeug`-Klasse) erstellt eine Liste von Fahrzeugen und zeigt deren Details an.
+ Es gibt ein Array von `Fahrzeug`-Objekten, das Autos und Motorräder enthält. Jedes Fahrzeug gibt seine Details aus und startet sich selbst.
+
+
+```java
+public static void main(String[] args) {
+    ArrayList<Fahrzeug> fahrzeuge = new ArrayList<>();
+
+    // Hinzufügen von Fahrzeugen (Auto und Motorrad) zur Liste
+    fahrzeuge.add(new Auto("BMW", "3er", 1956, 5));
+    fahrzeuge.add(new Motorrad("Mercedes", "SSA", 1976, 2));
+
+    // Durchlaufen der Liste und Aufruf der Methoden für jedes Fahrzeug
+    for (Fahrzeug f : fahrzeuge) {
+        f.zeigeDetails();  // Details des Fahrzeugs anzeigen
+        f.starteFahrzeug(); // Fahrzeug starten
+    }
+}
+```
+
+
+**Ausgabe:**
+```
+Fahrzeug: BMW 3er, Baujahr: 1956
+Antriebsart: Benzin
+Das Auto hat: 5 Sitze zur Verfügung.
+Das Fahrzeug startet.
+
+Fahrzeug: Mercedes SSA, Baujahr: 1976
+Antriebsart: Diesel
+Das Motorrad hat: 2 Zylinder.
+Das Fahrzeug startet.
+```
+
+
+#### **5.2. Auskommentierter Code (für manuelle Fahrzeugerstellung)**
+
+Falls du die Fahrzeuge manuell erstellen möchtest (z.B. für Tests), kannst du den auskommentierten Code verwenden:
+
+```java
+Fahrzeug myObjAuto = new Auto("BMW", "3er", 1956, 5);
+Fahrzeug myObjMotorrad = new Motorrad("Mercedes", "SSA", 1976, 2);
+
+myObjAuto.zeigeDetails();
+myObjAuto.starteFahrzeug();
+
+myObjMotorrad.zeigeDetails();
+myObjMotorrad.starteFahrzeug();
+```
+
+
+### **6. Erweiterungen und Anpassungen**
+
+Das System kann leicht erweitert werden, um zusätzliche Fahrzeugtypen hinzuzufügen. Hier sind einige Beispiele:
+
+- **Neue Fahrzeugtypen:** Du kannst neue Klassen wie `Lkw`, `Bus` oder `Fahrrad` erstellen,
+    die von der abstrakten Klasse `Fahrzeug` erben und das Interface `Antrieb` implementieren.
+
+- **Erweiterte Details:** Du kannst die Methode `zeigeDetails()` erweitern, um mehr Informationen wie Preis, Farbe oder Kilometerstand anzuzeigen.
+- **Weitere Antriebsarten:** Das Interface `Antrieb` kann angepasst werden, um auch elektrische oder hybride Antriebsarten zu unterstützen.
+
+
+### **7. Fazit**
+
+Dieses Fahrzeug-Management-System demonstriert den Einsatz von **Abstraktion** und **Interfaces** in Java,
+ um ein flexibles und erweiterbares System zur Verwaltung von Fahrzeugen zu erstellen.
+
+  Durch die Verwendung einer abstrakten Klasse und eines Interfaces
+   können neue Fahrzeugtypen schnell hinzugefügt und bestehende Fahrzeugtypen einfach angepasst werden.
+
+---

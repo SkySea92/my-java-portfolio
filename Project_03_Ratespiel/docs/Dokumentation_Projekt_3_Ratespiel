@@ -1,0 +1,81 @@
+## Dokumentation für das Ratespiel-Programm
+
+### Projektbeschreibung
+
+Das Ratespiel-Programm ist ein interaktives Konsolenspiel, bei dem der Benutzer eine vom Computer zufällig generierte Zahl zwischen 1 und 100 erraten muss.
+ Bei jedem Versuch gibt das Programm Hinweise, ob die gesuchte Zahl größer oder kleiner als die eingegebene Zahl ist.
+  Das Programm zeigt auch die verbleibende Punktzahl an, die bei jedem Fehlversuch um 10 Punkte reduziert wird.
+   Nach dem Erraten der Zahl fragt das Programm, ob der Benutzer das Spiel erneut spielen möchte.
+
+### Funktionen
+
+1. **Zufallszahl-Generierung**:
+   - Der Computer wählt zufällig eine ganze Zahl zwischen 1 und 100 (einschließlich).
+   - Dies geschieht bei jedem neuen Spieldurchlauf.
+
+2. **Benutzereingabe**:
+   - Der Benutzer gibt eine Zahl ein, um einen Versuch zu starten.
+   - Das Programm überprüft die Eingabe auf Gültigkeit (zwischen 1 und 100) und informiert den Benutzer über die Ergebnisse des Versuchs.
+
+3. **Fehlerbehandlung**:
+   - Das Programm behandelt ungültige Eingaben wie Texte oder Zahlen außerhalb des erlaubten Bereichs.
+
+4. **Punktesystem**:
+   - Die Punktzahl beginnt bei 100 und wird bei jedem Fehlversuch um 10 Punkte reduziert.
+   - Die Punktzahl wird dem Benutzer am Ende des Spiels angezeigt.
+
+5. **Wiederholungsoption**:
+   - Nach dem Erraten der Zahl fragt das Programm, ob der Benutzer das Spiel erneut spielen möchte.
+   - Das Programm kann so oft gespielt werden, wie der Benutzer möchte.
+
+### Programmablauf
+
+1. **Initialisierung**:
+   - Der `Scanner` wird erstellt, um Benutzereingaben zu lesen.
+   - Die Schleife, die das Spiel steuert, wird gestartet und die Variable `weiterspielen` wird auf `true` gesetzt.
+
+2. **Spielbeginn**:
+   - Eine neue Zufallszahl wird generiert.
+   - Das Programm begrüßt den Benutzer und fordert zur Eingabe einer Zahl auf.
+
+3. **Versuchsschleife**:
+   - Der Benutzer gibt eine Zahl ein.
+   - Das Programm prüft, ob die Zahl gültig ist (zwischen 1 und 100):
+     - Falls die Zahl außerhalb des Bereichs liegt, wird eine Fehlermeldung angezeigt.
+     - Falls die Zahl zu niedrig ist, wird angezeigt, dass die gesuchte Zahl größer ist.
+     - Falls die Zahl zu hoch ist, wird angezeigt, dass die gesuchte Zahl kleiner ist.
+     - Falls die Zahl korrekt ist, wird der Benutzer beglückwünscht und die Punktzahl angezeigt. Die Schleife endet.
+   - Bei ungültiger Eingabe wird eine Fehlermeldung angezeigt und der Benutzer zur Eingabe einer neuen Zahl aufgefordert.
+
+4. **Wiederholungsabfrage**:
+   - Nach dem Erraten der Zahl wird der Benutzer gefragt, ob er das Spiel erneut spielen möchte.
+   - Bei Eingabe von "nein" wird die Spiele schleife beendet und das Programm bedankt sich bei dem Benutzer.
+   - Bei Eingabe von "ja" wird das Spiel erneut gestartet.
+
+5. **Programmende**:
+   - Der `Scanner` wird geschlossen, um Ressourcen freizugeben.
+
+### Code-Details
+
+- **Globale Variablen**:
+  - `randomNum`: Speichert die zufällig generierte Zahl.
+  - `UserNum`: Speichert die vom Benutzer eingegebene Zahl.
+
+- **Fehlerbehandlung**:
+  - Der `try-catch`-Block wird verwendet, um sicherzustellen, dass nur gültige Zahlen eingegeben werden und um falsche Eingaben zu behandeln.
+
+- **Punktesystem**:
+  - Die Punktzahl wird bei jedem Fehlversuch um 10 Punkte reduziert. Dies wird direkt in der Schleife bei jedem Versuch aktualisiert.
+
+### Wichtige Hinweise
+
+- **Eingabebereich**:
+  - Die Zahl muss zwischen 1 und 100 liegen. Zahlen außerhalb dieses Bereichs werden nicht akzeptiert.
+
+- **Eingabefehler**:
+  - Texte oder nicht-numerische Eingaben führen zu einer Fehlermeldung und der Aufforderung zur erneuten Eingabe.
+
+- **Wiederholung des Spiels**:
+  - Der Benutzer kann das Spiel beliebig oft spielen, indem er "ja" eingibt. Bei "nein" wird das Programm beendet.
+
+

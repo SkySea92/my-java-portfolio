@@ -1,0 +1,162 @@
+Hier ist eine detaillierte Dokumentation für dein Java-Programm `Temperaturkonverter`.
+
+ Diese Dokumentation beschreibt die Funktionsweise des Programms, die einzelnen Schritte sowie wichtige Aspekte,
+  die du beim Verständnis und bei der zukünftigen Wartung des Codes beachten solltest.
+
+---
+
+# Benutzerhandbuch für das Temperaturkonverter-Projekt
+
+## Übersicht
+
+Das Programm `Temperaturkonverter` ermöglicht die Umrechnung von Temperaturen zwischen Celsius und Fahrenheit. Der Benutzer kann wählen, ob er eine Temperatur von Celsius nach Fahrenheit oder von Fahrenheit nach Celsius konvertieren möchte. Das Programm berücksichtigt ungültige Eingaben und bietet eine Fehlermeldung, wenn die Eingaben nicht den erwarteten Werten entsprechen.
+
+## Hauptfunktionen
+
+1. **`celsiusToFahrenheit(double celsius)`**
+   - **Beschreibung:** Diese Methode konvertiert eine Temperatur von Celsius in Fahrenheit.
+   - **Parameter:** `celsius` (Typ `double`): Die Temperatur in Celsius.
+   - **Rückgabewert:** Die Temperatur in Fahrenheit als `double`.
+
+2. **`fahrenheitToCelsius(double fahrenheit)`**
+   - **Beschreibung:** Diese Methode konvertiert eine Temperatur von Fahrenheit in Celsius.
+   - **Parameter:** `fahrenheit` (Typ `double`): Die Temperatur in Fahrenheit.
+   - **Rückgabewert:** Die Temperatur in Celsius als `double`.
+
+## Programmablauf
+
+1. **Initialisierung**
+   - Ein `Scanner`-Objekt (`myObj`) wird erstellt, um Benutzereingaben zu lesen.
+   - Variablen zur Speicherung der Benutzerauswahl (`BenutzerOptionMenu`) und der Temperatur-Eingabe (`TemperaturEingabe`) werden initialisiert.
+
+2. **Hauptschleife**
+   - Eine unendliche Schleife (`while (true)`) wird verwendet, um das Programm kontinuierlich auszuführen, bis der Benutzer eine gültige Auswahl trifft.
+
+3. **Menüauswahl**
+   - Der Benutzer wird aufgefordert, eine Auswahl zwischen zwei Optionen zu treffen:
+     1. Celsius zu Fahrenheit (Option 1)
+     2. Fahrenheit zu Celsius (Option 2)
+
+4. **Eingabeverarbeitung**
+   - Wenn die Eingabe eine ganze Zahl ist (`myObj.hasNextInt()`), wird die Eingabe verarbeitet.
+   - Bei ungültiger Eingabe (z.B. eine Zahl außerhalb des Bereichs 1-2) oder nicht-numerischer Eingabe wird eine Fehlermeldung ausgegeben, und der Benutzer wird aufgefordert, erneut eine Eingabe zu machen.
+
+5. **Konvertierung**
+   - Abhängig von der Benutzerwahl wird die entsprechende Konvertierungsmethode aufgerufen:
+     - Option 1: `celsiusToFahrenheit`
+     - Option 2: `fahrenheitToCelsius`
+   - Das Ergebnis wird auf der Konsole ausgegeben und auf eine Dezimalstelle formatiert (`String.format("%.1f", Ergebnis)`).
+
+6. **Fehlerbehandlung**
+   - Bei einer `InputMismatchException` (wenn der Benutzer keine gültige Zahl eingibt) wird eine Fehlermeldung ausgegeben, und der Benutzer wird aufgefordert, eine gültige Zahl einzugeben.
+
+7. **Beendigung**
+   - Nach einer erfolgreichen Konvertierung oder bei einer ungültigen Auswahl wird die Schleife beendet.
+   - Am Ende des Programms wird eine Abschlussnachricht ausgegeben, und der `Scanner` wird geschlossen (`myObj.close()`).
+
+## Beispiel für die Verwendung
+
+- **Benutzereingabe:**
+  - Option: `1`
+  - Temperatur in Celsius: `25`
+- **Programmausgabe:**
+  - "Das Ergebnis in Fahrenheit lautet: 77.0"
+
+## Code-Kommentare
+
+```java
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Temperaturkonverter {
+
+    // Methode zur Konvertierung von Celsius in Fahrenheit
+    public static double celsiusToFahrenheit(double celsius) {
+        return (celsius * 9 / 5) + 32;
+    }
+
+    // Methode zur Konvertierung von Fahrenheit in Celsius
+    public static double fahrenheitToCelsius(double fahrenheit) {
+        return (fahrenheit - 32) * 5 / 9;
+    }
+
+    public static void main(String[] args) {
+        Scanner myObj = new Scanner(System.in);
+        int BenutzerOptionMenu = 0;
+        double TemperaturEingabe = 0;
+
+        // Hauptschleife für die Programmausführung
+        while (true) {
+            try {
+                System.out.println("""
+                    Welche Konvertierung möchten Sie eingeben?
+
+                    1. Celsius zu Fahrenheit
+                    2. Fahrenheit zu Celsius
+
+                    Bitte geben Sie als Option die Zahl (1 oder 2) ein:
+                    """);
+
+                // Überprüfen, ob die Eingabe eine gültige ganze Zahl ist
+                if (myObj.hasNextInt()) {
+                    BenutzerOptionMenu = myObj.nextInt();
+
+                    // Überprüfen, ob die Option innerhalb des gültigen Bereichs liegt
+                    if (BenutzerOptionMenu < 1 || BenutzerOptionMenu > 2) {
+                        System.out.println("\nBitte wählen Sie eine gültige Option zwischen 1 und 2.\n");
+                        continue;
+                    }
+                } else {
+                    System.out.println("Ungültige Eingabe. Bitte geben Sie eine Zahl zwischen 1 und 2 ein.");
+                    myObj.next(); // Ungültige Eingabe konsumieren
+                    continue;
+                }
+
+                double Ergebnis;
+
+                // Konvertierung basierend auf der Benutzerwahl
+                switch (BenutzerOptionMenu) {
+                    case 1:
+                        System.out.println("""
+                            Sie haben die Option
+                            (1. Celsius zu Fahrenheit) ausgewählt.
+                            Geben Sie jetzt eine Temperatur ein:
+                            """);
+                        TemperaturEingabe = myObj.nextDouble();
+                        Ergebnis = celsiusToFahrenheit(TemperaturEingabe);
+                        System.out.println("Das Ergebnis in Fahrenheit lautet: " + String.format("%.1f", Ergebnis));
+                        break;
+
+                    case 2:
+                        System.out.println("""
+                            Sie haben die Option
+                            (2. Fahrenheit zu Celsius) ausgewählt.
+                            Geben Sie jetzt eine Temperatur ein:
+                            """);
+                        TemperaturEingabe = myObj.nextDouble();
+                        Ergebnis = fahrenheitToCelsius(TemperaturEingabe);
+                        System.out.println("Das Ergebnis in Celsius lautet: " + String.format("%.1f", Ergebnis));
+                        break;
+
+                    default:
+                        System.out.println("Ungültige Auswahl.");
+                }
+
+                // Schleife beenden nach einer erfolgreichen Konvertierung
+                break;
+
+            } catch (InputMismatchException e) {
+                System.out.println("Ungültige Eingabe. Bitte geben Sie eine gültige Zahl ein.");
+                myObj.next(); // Ungültige Eingabe konsumieren
+            }
+        }
+
+        System.out.println("Das Programm wird beendet.");
+        myObj.close();
+    }
+}
+```
+
+---
+
+Diese Dokumentation beschreibt die Funktionsweise deines Programms detailliert und erklärt, wie der Code arbeitet. Es sollte dir helfen, das Programm zu verstehen und es bei Bedarf anzupassen oder zu erweitern.

@@ -1,0 +1,16 @@
+Projekt 4	Ein Tic Tac Toe-Spiel erstellen
+
+Beschreibung:	Es handelt sich um ein Projekt mit 2 Benutzern,
+ bei dem die Benutzer abwechselnd die Kästchen mit X oder O markieren und sie in einem 3x3-Raster platzieren.
+
+
+Erforderliche Kenntnisse:	Grundkenntnisse der Java-Syntax und Datentypen, Verständnis grundlegender Rechenoperationen,
+ Vertrautheit mit Benutzereingaben/-ausgaben. GUI-Programmierung ist ein zusätzlicher Vorteil.
+  Die Logik zur Ermittlung, ob ein Spieler gewinnt
+
+
+Erwartetes Ergebnis:	Es handelt sich um ein funktionales Tic-Tac-Toe-Spiel mit einem 3x3-Raster,
+ bei dem ein Benutzer gewinnt oder das Spiel unentschieden endet.
+
+
+Zusätzliche Herausforderungen:	Fügen Sie Funktionen wie Timer, Punktestand hinzu, wir können eine KI-Komponente usw. hinzufügen

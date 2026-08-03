@@ -1,0 +1,179 @@
+Hier ist eine einfache Java-Dokumentation für den von dir bereitgestellten Code:
+
+---
+
+# Dokumentation: Tier und seine Unterklassen (Hund, Katze, Vogel)
+
+### Übersicht
+Dieses Java-Programm modelliert Tiere als Objekte. Es gibt eine Basisklasse `Tier`,
+ die allgemeine Eigenschaften und Methoden für Tiere definiert.
+
+  Darüber hinaus gibt es drei Unterklassen (`Hund`, `Katze`, `Vogel`),
+   die von der Klasse `Tier` erben und die Methode `lautGeben()` jeweils unterschiedlich implementieren.
+
+---
+
+### 1. Klasse `Tier`
+
+**Beschreibung:**
+Die `Tier`-Klasse stellt ein allgemeines Tier dar und enthält grundlegende Eigenschaften wie `Name`, `Alter`, `Farbe` und `Gewicht`.
+ Sie verfügt außerdem über zwei Methoden:
+
+- `lautGeben()`: Gibt ein allgemeines Geräusch für das Tier aus.
+- `zeigeInfo()`: Gibt eine Textbeschreibung des Tiers zurück, die die Attribute `Name`, `Alter`, `Farbe` und `Gewicht` umfasst.
+
+```java
+public class Tier {
+    String Name;
+    int Alter;
+    String Farbe;
+    double Gewicht;
+
+    // Konstruktor für die Initialisierung eines Tieres
+    public Tier(String NameKonstruktor, int AlterKonstruktor, String FarbeKonstruktor, double GewichtKonstruktor) {
+        this.Name = NameKonstruktor;
+        this.Alter = AlterKonstruktor;
+        this.Farbe = FarbeKonstruktor;
+        this.Gewicht = GewichtKonstruktor;
+    }
+
+    // Methode zum Ausgeben eines generischen Geräusches
+    public void lautGeben() {
+        System.out.println("Dieses Tier macht ein Geräusch.");
+    }
+
+    // Methode, um Informationen über das Tier anzuzeigen
+    public String zeigeInfo() {
+        return "Name: " + Name + ", Alter: " + Alter + ", Farbe: " + Farbe + ", Gewicht: " + Gewicht;
+    }
+}
+```
+
+**Attribute:**
+- `Name`: Der Name des Tieres (String).
+- `Alter`: Das Alter des Tieres (int).
+- `Farbe`: Die Farbe des Tieres (String).
+- `Gewicht`: Das Gewicht des Tieres (double).
+
+**Methoden:**
+- `lautGeben()`: Gibt eine allgemeine Nachricht über das Geräusch des Tieres aus.
+- `zeigeInfo()`: Gibt eine textuelle Beschreibung des Tiers zurück.
+
+---
+
+### 2. Klasse `Hund` (Unterklasse von `Tier`)
+
+**Beschreibung:**
+Die `Hund`-Klasse erbt von `Tier` und überschreibt die Methode `lautGeben()`, um ein spezifisches Geräusch für einen Hund auszugeben.
+
+```java
+public class Hund extends Tier {
+    public Hund(String Name, int Alter, String Farbe, double Gewicht) {
+        super(Name, Alter, Farbe, Gewicht); // Aufruf des Konstruktors der Basisklasse
+    }
+
+    // Überschreibt die Methode lautGeben() für einen Hund
+    @Override
+    public void lautGeben() {
+        System.out.println("Der Hund sagt: Wuff Wuff.");
+    }
+}
+```
+
+**Methoden:**
+- `lautGeben()`: Gibt die Nachricht "Der Hund sagt: Wuff Wuff." aus.
+
+---
+
+### 3. Klasse `Katze` (Unterklasse von `Tier`)
+
+**Beschreibung:**
+Die `Katze`-Klasse erbt von `Tier` und überschreibt ebenfalls die Methode `lautGeben()`, um ein spezifisches Geräusch für eine Katze auszugeben.
+
+```java
+public class Katze extends Tier {
+    public Katze(String Name, int Alter, String Farbe, double Gewicht) {
+        super(Name, Alter, Farbe, Gewicht); // Aufruf des Konstruktors der Basisklasse
+    }
+
+    // Überschreibt die Methode lautGeben() für eine Katze
+    @Override
+    public void lautGeben() {
+        System.out.println("Die Katze sagt: miao miao.");
+    }
+}
+```
+
+**Methoden:**
+- `lautGeben()`: Gibt die Nachricht "Die Katze sagt: miao miao." aus.
+
+---
+
+### 4. Klasse `Vogel` (Unterklasse von `Tier`)
+
+**Beschreibung:**
+Die `Vogel`-Klasse erbt von `Tier` und überschreibt ebenfalls die Methode `lautGeben()`, um ein spezifisches Geräusch für einen Vogel auszugeben.
+
+```java
+public class Vogel extends Tier {
+    public Vogel(String Name, int Alter, String Farbe, double Gewicht) {
+        super(Name, Alter, Farbe, Gewicht); // Aufruf des Konstruktors der Basisklasse
+    }
+
+    // Überschreibt die Methode lautGeben() für einen Vogel
+    @Override
+    public void lautGeben() {
+        System.out.println("Der Vogel sagt: EEEII");
+    }
+}
+```
+
+**Methoden:**
+- `lautGeben()`: Gibt die Nachricht "Der Vogel sagt: EEEII." aus.
+
+---
+
+### 5. `main`-Methode und Nutzung von Polymorphismus
+
+**Beschreibung:**
+In der `main`-Methode werden Objekte der verschiedenen Tierarten (`Löwe`, `Hund`, `Katze`, `Vogel`) erzeugt
+ und in einer Liste von `Tier`-Objekten gespeichert.
+
+  Durch die Nutzung von Polymorphismus werden die jeweils spezifischen `lautGeben()`-Methoden der Unterklassen aufgerufen,
+   während die Methode `zeigeInfo()` genutzt wird, um Informationen über die Tiere anzuzeigen.
+
+```java
+public static void main(String[] args) {
+    // Erzeugen von Tierobjekten
+    Tier myObjTier = new Tier("Löwe", 10, "Gelb", 133.5);
+    Tier myObjHund = new Hund("Bello", 5, "Schwarz", 34.5);
+    Tier myObjKatze = new Katze("May", 3, "Weiß", 12);
+    Tier myObjVogel = new Vogel("Ray", 6, "Braun", 12.7);
+
+    // Liste der Tiere
+    ArrayList<Tier> tierListe = new ArrayList<>();
+    tierListe.add(myObjTier);
+    tierListe.add(myObjHund);
+    tierListe.add(myObjKatze);
+    tierListe.add(myObjVogel);
+
+    // Schleife, um für jedes Tier die Lautäußerung und Infos anzuzeigen
+    for (Tier tier : tierListe) {
+        tier.lautGeben(); // Tiergeräusch
+        System.out.println(tier.zeigeInfo()); // Tierinfos
+    }
+}
+```
+
+**Erklärung:**
+- `tierListe`: Eine `ArrayList` von `Tier`-Objekten, die Objekte aller Tierarten speichert.
+- In der `for`-Schleife wird für jedes Tier das Geräusch ausgegeben (mit `lautGeben()`) und die Informationen des Tiers angezeigt (mit `zeigeInfo()`).
+
+---
+
+### Fazit
+
+Dieses Programm zeigt, wie man Vererbung und Polymorphismus in Java nutzen kann,
+ um verschiedene Tierarten mit gemeinsamen und individuellen Eigenschaften zu modellieren.
+
+  Die Basisklasse `Tier` bietet allgemeine Funktionen, während die Unterklassen spezifische Implementierungen der `lautGeben()`-Methode bereitstellen.

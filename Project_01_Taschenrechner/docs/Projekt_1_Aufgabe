@@ -1,0 +1,18 @@
+Projekt 1	Einen einfachen Taschenrechner bauen
+
+Beschreibung:	In diesem Projekt geht es darum, eine einfache Rechneranwendung zu erstellen,
+ die Rechenoperationen wie Addition, Subtraktion, Multiplikation und Division ausführen kann.
+
+  Der Benutzer sollte zwei Zahlen eingeben und die gewünschte Operation auswählen können, wonach die Anwendung das Ergebnis anzeigen sollte.
+
+Erforderliche Kenntnisse:	Grundkenntnisse der Java-Syntax und Datentypen, Verständnis grundlegender Rechenoperationen, Vertrautheit mit Benutzer-Ein-/Ausgabe.
+
+Erwartetes Ergebnis:	Nach Abschluss dieses Projekts sollten Sie über eine funktionierende Taschenrechneranwendung verfügen,
+ die grundlegende Rechenoperationen ausführen kann.
+
+  Sie haben Erfahrung im Umgang mit Benutzereingaben/-ausgaben und grundlegenden Kontrollstrukturen in Java gesammelt.
+
+Zusätzliche Herausforderungen:	Um dieses Projekt anspruchsvoller zu gestalten,
+ könnten Sie zusätzliche Rechenoperationen wie Potenzierung oder modulare Arithmetik hinzufügen.
+
+  Sie könnten auch erweiterte Funktionen wie Speicherfunktionalität, Unterstützung für Gleitkommazahlen oder eine grafische Benutzeroberfläche hinzufügen.

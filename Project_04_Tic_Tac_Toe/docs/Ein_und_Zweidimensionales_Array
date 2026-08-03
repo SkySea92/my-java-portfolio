@@ -1,0 +1,78 @@
+### **Eindimensionales Array**
+
+Ein eindimensionales Array ist eine einfache Liste von Elementen. Wenn du ein Array wie dieses hast:
+
+```java
+--------------------------------------------------------------------------------------------------------------------------------
+int[] array = {1, 2, 3, 4, 5};
+--------------------------------------------------------------------------------------------------------------------------------
+```
+
+- **Was es darstellt:** Es stellt eine Reihe von Werten dar, die hintereinander in einer Linie gespeichert sind.
+- **Ausgabe:** Wenn du dieses Array ausgibst, erhältst du eine einzige Zeile mit Werten, z. B. `1 2 3 4 5`.
+
+--------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------------
+
+### **Zweidimensionales Array**
+
+Ein zweidimensionales Array hingegen stellt ein Raster oder eine Tabelle von Werten dar. Es besteht aus Reihen (Zeilen) und Spalten. Hier ein Beispiel:
+Zeile/Reihe ->  1. Dimensional
+Spalte      ->  2. Dimensional
+
+```java
+--------------------------------------------------------------------------------------------------------------------------------
+int[][] array = {
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 9}
+};
+--------------------------------------------------------------------------------------------------------------------------------
+```
+
+- **Was es darstellt:** Es ist eine Tabelle mit 3 Zeilen und 3 Spalten. Jede Zeile enthält eine Reihe von Werten,
+ und jede Spalte ist eine vertikale Anordnung dieser Werte.
+
+- **Ausgabe:** Wenn du dieses Array ausgibst, erhältst du mehrere Zeilen. Jede Zeile entspricht einer Reihe von Werten im Array:
+
+```
+--------------------------------------------------------------------------------------------------------------------------------
+Zeile/Reihe ->  1. Dimensional
+Spalte      ->  2. Dimensional
+
+                 Spalte
+                 ↓
+ Zeile/Reihe->   1 2 3
+                 4 5 6
+                 7 8 9
+--------------------------------------------------------------------------------------------------------------------------------
+```
+
+### **Wie es funktioniert**
+
+- **Zeilen und Spalten:** In einem zweidimensionalen Array hast du einen Index für die Zeilen und einen für die Spalten.
+
+ `array[0][0]` greift auf das erste Element in der ersten Zeile und der ersten Spalte zu (in diesem Fall `1`),
+  `array[1][2]` greift auf das dritte Element in der zweiten Zeile zu (in diesem Fall `6`).
+
+- **Denken in Reihen und Spalten:** Du kannst dir ein zweidimensionales Array wie eine Tabelle oder ein Gitter vorstellen.
+ Die erste Dimension (das erste `[]`) gibt die Zeile an, die zweite Dimension (das zweite `[]`) die Spalte.
+
+--------------------------------------------------------------------------------------------------------------------------------
+                 Spalte
+                 ↓
+ Zeile/Reihe->   1 2 3
+                 4 5 6
+                 7 8 9
+--------------------------------------------------------------------------------------------------------------------------------
+```
+
+### **Zusammenfassung**
+
+- **Eindimensionales Array:** Stellt eine einfache Liste dar. Die Elemente sind in einer einzigen Reihe hintereinander gespeichert.
+
+- **Zweidimensionales Array:** Stellt eine Tabelle oder ein Raster dar.
+ Die Elemente sind in mehreren Reihen und Spalten organisiert, ähnlich wie in einem Excel-Tabellenblatt.
+
+Das zweidimensionale Array ermöglicht dir also, Informationen in einer tabellarischen Struktur zu organisieren und zu speichern.
+ Dies ist besonders nützlich für Anwendungen wie Tic-Tac-Toe, wo du eine 3x3-Matrix für das Spielfeld benötigst.

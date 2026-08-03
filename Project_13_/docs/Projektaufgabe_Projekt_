@@ -1,0 +1,288 @@
+Es freut mich zu hören, dass dir die Projekte bisher gefallen haben
+ und du ein gutes Verständnis für die grundlegenden Prinzipien der objektorientierten Programmierung in Java entwickelt hast! 😊
+
+
+Für das nächste Projekt schlage ich vor, ein **nützliches Tool zu entwickeln**,
+ das auf den erlernten Konzepten basiert, aber gleichzeitig einen praktischen Nutzen bietet.
+
+  Es soll die Prinzipien der Objektorientierung vertiefen und auch ein bisschen mehr Herausforderung bringen, ohne zu komplex zu sein.
+
+
+
+### **Projekt 17: Kontaktverwaltungssystem (Addressbuch)**
+
+#### **Projektbeschreibung:**
+Erstelle ein einfaches **Kontaktverwaltungssystem**, das es dem Benutzer ermöglicht, Kontakte hinzuzufügen, zu suchen und zu löschen.
+
+ Jeder Kontakt hat grundlegende Informationen wie Name, Telefonnummer, E-Mail-Adresse und Wohnort.
+
+  Das Projekt bietet die Möglichkeit, alle diese Prinzipien wie
+   **Kapselung**, **Vererbung**, **Polymorphismus**, **Abstraktion** und **Fehlerbehandlung** zu üben
+    und das Projekt mit einer **ArrayList** zu verbinden.
+
+
+
+#### **Funktionsübersicht:**
+1. **Kontakt Hinzufügen**: Der Benutzer kann neue Kontakte mit Name, Telefonnummer, E-Mail und Wohnort hinzufügen.
+2. **Kontakt Suchen**: Der Benutzer kann nach einem Kontakt suchen, basierend auf einem der Attribute (z.B. Name).
+3. **Kontakt Löschen**: Der Benutzer kann einen Kontakt löschen.
+4. **Kontakt Ansehen**: Der Benutzer kann alle gespeicherten Kontakte anzeigen lassen.
+5. **Fehlerbehandlung**: Das System behandelt ungültige Eingaben und gibt sinnvolle Fehlermeldungen aus.
+
+---
+
+### **Code für Kontaktverwaltungssystem (Projekt 17)**
+
+```java
+import java.util.ArrayList;
+import java.util.Scanner;
+
+// Abstrakte Klasse Kontakt mit grundlegenden Attributen und Methoden
+abstract class Kontakt {
+    protected String name;
+    protected String telefonnummer;
+    protected String email;
+    protected String wohnort;
+
+    public Kontakt(String name, String telefonnummer, String email, String wohnort) {
+        this.name = name;
+        this.telefonnummer = telefonnummer;
+        this.email = email;
+        this.wohnort = wohnort;
+    }
+
+    // Getter-Methoden
+    public String getName() {
+        return name;
+    }
+
+    public String getTelefonnummer() {
+        return telefonnummer;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getWohnort() {
+        return wohnort;
+    }
+
+    // Methode zur Anzeige der Kontaktdetails
+    public abstract void anzeigen();
+
+    // Methode zum Vergleichen von Kontakten nach Name
+    public boolean equals(String name) {
+        return this.name.equalsIgnoreCase(name);
+    }
+}
+
+// Kontaktklasse für normale Kontakte (Unterklasse von Kontakt)
+class NormalerKontakt extends Kontakt {
+    public NormalerKontakt(String name, String telefonnummer, String email, String wohnort) {
+        super(name, telefonnummer, email, wohnort);
+    }
+
+    @Override
+    public void anzeigen() {
+        System.out.println("Name: " + name);
+        System.out.println("Telefonnummer: " + telefonnummer);
+        System.out.println("E-Mail: " + email);
+        System.out.println("Wohnort: " + wohnort);
+    }
+}
+
+// Kontaktklasse für Notfallkontakte (Unterklasse von Kontakt)
+class NotfallKontakt extends Kontakt {
+    private String beziehung; // Beziehung zum Notfallkontakt (z.B. "Mutter", "Freund")
+
+    public NotfallKontakt(String name, String telefonnummer, String email, String wohnort, String beziehung) {
+        super(name, telefonnummer, email, wohnort);
+        this.beziehung = beziehung;
+    }
+
+    @Override
+    public void anzeigen() {
+        System.out.println("Name: " + name);
+        System.out.println("Telefonnummer: " + telefonnummer);
+        System.out.println("E-Mail: " + email);
+        System.out.println("Wohnort: " + wohnort);
+        System.out.println("Beziehung: " + beziehung);
+    }
+}
+
+// Klasse für die Verwaltung der Kontakte
+class KontaktVerwaltung {
+    private ArrayList<Kontakt> kontakte;
+
+    public KontaktVerwaltung() {
+        kontakte = new ArrayList<>();
+    }
+
+    // Methode zum Hinzufügen eines Kontakts
+    public void addKontakt(Kontakt kontakt) {
+        kontakte.add(kontakt);
+    }
+
+    // Methode zum Löschen eines Kontakts
+    public void removeKontakt(String name) {
+        for (int i = 0; i < kontakte.size(); i++) {
+            if (kontakte.get(i).equals(name)) {
+                kontakte.remove(i);
+                System.out.println("Kontakt " + name + " wurde entfernt.");
+                return;
+            }
+        }
+        System.out.println("Kontakt nicht gefunden.");
+    }
+
+    // Methode zum Anzeigen aller Kontakte
+    public void alleKontakteAnzeigen() {
+        if (kontakte.isEmpty()) {
+            System.out.println("Keine Kontakte vorhanden.");
+        } else {
+            for (Kontakt kontakt : kontakte) {
+                kontakt.anzeigen();
+                System.out.println("----------");
+            }
+        }
+    }
+
+    // Methode zum Suchen eines Kontakts nach Name
+    public void searchKontakt(String name) {
+        for (Kontakt kontakt : kontakte) {
+            if (kontakt.equals(name)) {
+                kontakt.anzeigen();
+                return;
+            }
+        }
+        System.out.println("Kontakt nicht gefunden.");
+    }
+}
+
+// Hauptklasse für die Interaktion mit dem Benutzer
+public class KontaktManager {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        KontaktVerwaltung verwaltung = new KontaktVerwaltung();
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n--- Kontaktverwaltung ---");
+            System.out.println("1. Kontakt hinzufügen");
+            System.out.println("2. Kontakt löschen");
+            System.out.println("3. Alle Kontakte anzeigen");
+            System.out.println("4. Kontakt suchen");
+            System.out.println("5. Beenden");
+            System.out.print("Wählen Sie eine Option: ");
+
+            int choice = scanner.nextInt();
+            scanner.nextLine();  // Puffer leeren
+
+            switch (choice) {
+                case 1: // Kontakt hinzufügen
+                    System.out.println("1. Normaler Kontakt");
+                    System.out.println("2. Notfallkontakt");
+                    System.out.print("Wählen Sie die Kontaktart: ");
+                    int kontaktart = scanner.nextInt();
+                    scanner.nextLine();  // Puffer leeren
+
+                    System.out.print("Name: ");
+                    String name = scanner.nextLine();
+                    System.out.print("Telefonnummer: ");
+                    String telefonnummer = scanner.nextLine();
+                    System.out.print("E-Mail: ");
+                    String email = scanner.nextLine();
+                    System.out.print("Wohnort: ");
+                    String wohnort = scanner.nextLine();
+
+                    if (kontaktart == 1) {
+                        NormalerKontakt neuerKontakt = new NormalerKontakt(name, telefonnummer, email, wohnort);
+                        verwaltung.addKontakt(neuerKontakt);
+                    } else if (kontaktart == 2) {
+                        System.out.print("Beziehung zum Notfallkontakt: ");
+                        String beziehung = scanner.nextLine();
+                        NotfallKontakt neuerNotfallKontakt = new NotfallKontakt(name, telefonnummer, email, wohnort, beziehung);
+                        verwaltung.addKontakt(neuerNotfallKontakt);
+                    } else {
+                        System.out.println("Ungültige Auswahl.");
+                    }
+                    break;
+
+                case 2: // Kontakt löschen
+                    System.out.print("Geben Sie den Namen des zu löschenden Kontakts ein: ");
+                    String nameToDelete = scanner.nextLine();
+                    verwaltung.removeKontakt(nameToDelete);
+                    break;
+
+                case 3: // Alle Kontakte anzeigen
+                    verwaltung.alleKontakteAnzeigen();
+                    break;
+
+                case 4: // Kontakt suchen
+                    System.out.print("Geben Sie den Namen des zu suchenden Kontakts ein: ");
+                    String nameToSearch = scanner.nextLine();
+                    verwaltung.searchKontakt(nameToSearch);
+                    break;
+
+                case 5: // Beenden
+                    running = false;
+                    System.out.println("Danke für die Nutzung der Kontaktverwaltung!");
+                    break;
+
+                default:
+                    System.out.println("Ungültige Auswahl.");
+            }
+        }
+
+        scanner.close();
+    }
+}
+```
+
+---
+
+### **Erklärung des Projekts:**
+
+1. **Abstrakte Klasse `Kontakt`**:
+   - Die Klasse `Kontakt` ist abstrakt, da sie nicht direkt instanziiert wird.
+
+    Sie definiert die grundlegenden Attribute eines Kontakts (Name, Telefonnummer, E-Mail, Wohnort)
+     und stellt eine abstrakte Methode `anzeigen()` bereit,
+      die von den Unterklassen überschrieben wird.
+
+   - Sie enthält auch eine Methode `equals()`, um Kontakte nach ihrem Namen zu vergleichen.
+
+
+2. **Unterklassen `NormalerKontakt` und `NotfallKontakt`**:
+   - **`NormalerKontakt`** ist eine einfache Kontaktklasse, die nur die grundlegenden Informationen speichert und anzeigt.
+
+   - **`NotfallKontakt`** erweitert `Kontakt` und fügt ein zusätzliches Attribut `beziehung` hinzu,
+    um die Beziehung des Notfallkontakts zu speichern (z.B. "Mutter" oder "Freund").
+
+
+3. **Die Klasse `KontaktVerwaltung`**:
+   - Verwaltet eine Liste von Kontakten und bietet Methoden zum Hinzufügen, Entfernen, Suchen und Anzeigen von Kontakten.
+
+
+4. **Benutzermenü in der `KontaktManager` Klasse**:
+   - Diese Klasse ermöglicht es dem Benutzer, mit dem System zu interagieren.
+    Sie stellt ein einfaches Menü zur Verfügung, um Kontakte hinzuzufügen, zu suchen, anzuzeigen oder zu löschen.
+
+
+
+---
+
+### **Mögliche Erweiterungen**:
+
+- **Daten speichern**: Implementiere eine Möglichkeit, die Kontakte in einer Datei zu speichern und beim Starten des Programms wieder zu laden.
+- **Sortierung der Kontakte**: Füge eine Funktion hinzu, um die Kontakte alphabetisch zu sortieren.
+- **Erweiterte Suche**: Erlaube die Suche nach verschiedenen Kriterien (z.B. Telefonnummer, E-Mail).
+
+---
+
+### **Fazit**:
+Das **Kontaktverwaltungssystem** ist ein praktisches Tool, das viele wichtige Konzepte der objektorientierten Programmierung behandelt.
+ Es nutzt **Abstraktion**, **Vererbung**, **Polymorphismus**, **Kapselung** und **Fehlerbehandlung**,
+  um ein funktionales und gut strukturiertes Programm zu erstellen. Du kannst das Projekt weiter ausbauen,
+   um deine Kenntnisse in Java weiter zu vertiefen. Viel Spaß beim Programmieren!

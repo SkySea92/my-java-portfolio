@@ -1,0 +1,20 @@
+Projekt 2	Bau eines Temperaturkonverters
+
+Beschreibung:	Es handelt sich um ein Projekt, das die eingegebenen Temperaturen zwischen Celsius- und Fahrenheit-Skalen umrechnet.
+
+ Der Benutzer kann eine Temperatur in einer Skala seiner Wahl eingeben und das Programm bitten,
+  sie mithilfe der beiden vorhandenen Umrechnungsformeln in die entsprechende Skala umzurechnen. Wir können auch die Kelvin-Skala hinzufügen.
+
+
+Erforderliche Kenntnisse:	Grundkenntnisse der Java-Syntax und Datentypen,
+ Verständnis grundlegender Rechenoperationen, Vertrautheit mit Benutzereingaben/-ausgaben.
+
+  GUI-Programmierung ist ein zusätzlicher Vorteil. Konvertierungsformeln sind erforderlich.
+
+
+Erwartetes Ergebnis:	Nach Abschluss dieses Projekts sollten Sie
+ über einen funktionierenden Temperatur umrechner zwischen verschiedenen Temperaturskalen verfügen.
+
+
+Zusätzliche Herausforderungen:	Um dieses Projekt anspruchsvoller zu gestalten,
+ könnten Sie zusätzliche Temperaturskalen wie Kelvin, Rankine und Reamer hinzufügen.

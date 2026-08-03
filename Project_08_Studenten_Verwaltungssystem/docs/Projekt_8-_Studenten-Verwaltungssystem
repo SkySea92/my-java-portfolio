@@ -1,0 +1,9 @@
+Projekt 8: Studenten-Verwaltungssystem
+
+Ziel: Übung in der Arbeit mit Objektsammlungen, Listen und Klassenkommunikation.
+
+Fokus:
+Student-Klassen mit Attributen wie Noten, ID, Name.
+Verwaltung von Course-Objekten, die mehrere Student-Objekte enthalten.
+Hinzufügen und Entfernen von Studenten.
+Methoden zur Notenverwaltung und Durchschnittsberechnung.

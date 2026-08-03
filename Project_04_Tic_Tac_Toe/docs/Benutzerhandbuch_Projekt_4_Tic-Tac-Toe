@@ -1,0 +1,85 @@
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# Benutzerhandbuch für das Tic-Tac-Toe-Spiel
+---------------------------------------------------------------------------------------------------------------------------------------------------
+## Einführung
+
+Willkommen beim Tic-Tac-Toe-Spiel! Dieses einfache Konsolenspiel erlaubt es zwei Spielern,
+ abwechselnd Züge zu machen und zu versuchen, drei ihrer Symbole in einer Reihe zu platzieren, um zu gewinnen.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+## Voraussetzungen
+
+- Java Development Kit (JDK) muss installiert sein, um das Spiel auszuführen.
+- Ein Terminal oder eine Kommandozeile zum Ausführen des Programms.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+## So startest du das Spiel
+
+1. **Kompilieren des Programms**: Öffne ein Terminal oder eine Kommandozeile und navigiere zu dem Verzeichnis, in dem sich die `.java`-Dateien befinden. Kompiliere die Dateien mit folgendem Befehl:
+   ```sh
+   javac Board.java Player.java TicTacToe.java
+   ```
+
+2. **Ausführen des Programms**: Nach erfolgreicher Kompilierung kannst du das Spiel starten, indem du folgenden Befehl eingibst:
+   ```sh
+   java TicTacToe
+   ```
+---------------------------------------------------------------------------------------------------------------------------------------------------
+## Spielablauf
+
+1. **Start des Spiels**: Das Spiel beginnt, und Spieler 1 (mit dem Symbol 'X') ist der erste, der einen Zug machen darf. Danach wechseln sich die Spieler ab.
+
+2. **Eingabe eines Zuges**:
+   - Du wirst aufgefordert, die Zeile und Spalte für deinen Zug einzugeben. Gib eine Zahl von 1 bis 3 für die Zeile und eine Zahl von 1 bis 3 für die Spalte an.
+   - Beispiel: Um das Feld in der ersten Zeile und der zweiten Spalte auszuwählen, gib `1` für die Zeile und `2` für die Spalte ein.
+
+3. **Fehlerbehandlung**:
+   - Wenn du ein bereits belegtes Feld auswählst, wirst du aufgefordert, ein anderes Feld zu wählen.
+   - Wenn du eine ungültige Eingabe machst (nicht eine Zahl zwischen 1 und 3), wirst du ebenfalls aufgefordert, es erneut zu versuchen.
+
+4. **Spielstatus**:
+   - Nach jedem Zug wird das Spielfeld aktualisiert und angezeigt.
+   - Das Spiel überprüft nach jedem Zug, ob ein Spieler gewonnen hat oder ob das Spielfeld voll ist.
+
+5. **Gewinnen und Unentschieden**:
+   - Ein Spieler gewinnt, wenn er drei seiner Symbole in einer Reihe (entweder horizontal, vertikal oder diagonal) hat.
+   - Wenn das Spielfeld voll ist und niemand gewonnen hat, endet das Spiel mit einem Unentschieden.
+
+6. **Spielende**:
+   - Wenn ein Spieler gewinnt oder das Spielfeld voll ist, wird das Ergebnis angezeigt und das Spiel endet.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+## Beispiel für einen Spielablauf
+
+```
+Spieler 1, wo möchtest du dein X platzieren?
+Zeile (1-3): 1
+Spalte (1-3): 1
+```
+
+Das Spielfeld wird aktualisiert und angezeigt:
+
+```
+X - -
+- - -
+- - -
+```
+
+Danach ist Spieler 2 an der Reihe.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+## Wichtige Methoden im Code
+
+- `Board.initializeBoard()`: Initialisiert das Spielfeld mit leeren Zeichen.
+- `Board.updateBoard(int row, int col, char symbol)`: Setzt das Symbol an der angegebenen Position auf dem Spielfeld.
+- `Player.makeMove(Scanner scanner, char[][] board)`: Fragt den Spieler nach seinem Zug und gibt die gewählte Position zurück.
+- `TicTacToe.displayBoard()`: Zeigt das aktuelle Spielfeld an.
+- `TicTacToe.checkWin(char symbol)`: Überprüft, ob ein Spieler gewonnen hat.
+- `TicTacToe.isBoardFull()`: Überprüft, ob das Spielfeld voll ist.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+## Tipps
+
+- Stelle sicher, dass du gültige Eingaben machst, um die besten Ergebnisse zu erzielen.
+- Das Spiel wird in der Konsole gespielt, daher stelle sicher, dass du die Eingabeaufforderungen beachtest und korrekt eingibst.
+
+Viel Spaß beim Spielen!
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+

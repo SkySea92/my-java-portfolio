@@ -1,0 +1,33 @@
+### Erklärung der Kommentare:
+
+1. **Abstrakte Klasse `Fahrzeug`:**
+   - **`Marke`, `Modell`, `Baujahr`:** Gemeinsame Eigenschaften für alle Fahrzeuge. Diese werden in der Unterklasse durch den Konstruktor gesetzt.
+   - **`zeigeDetails()`:** Abstrakte Methode, die in den Unterklassen (`Auto` und `Motorrad`) implementiert werden muss,
+        um Details des Fahrzeugs anzuzeigen.
+
+   - **`starteFahrzeug()`:** Konkrete Methode, die für alle Fahrzeugtypen gleich ist und eine Nachricht anzeigt, dass das Fahrzeug startet.
+   - **`Fahrzeug(String, String, int)`:** Konstruktor der Fahrzeugklasse, der die grundlegenden Eigenschaften eines Fahrzeugs setzt.
+
+   - **`main(String[] args)`:** Der auskommentierte Code zeigt, wie man Fahrzeuge manuell erstellt und deren Methoden aufruft.
+        Der aktivierte Code demonstriert, wie Fahrzeuge in einer Liste gespeichert und deren Methoden durchlaufen werden.
+
+
+
+2. **Unterklassen `Auto` und `Motorrad`:**
+   - Beide Klassen erben von der abstrakten Klasse `Fahrzeug` und implementieren die abstrakte Methode `zeigeDetails()` sowie das Interface `Antrieb`.
+   - **`Auto` und `Motorrad`:** Haben jeweils eigene spezifische Eigenschaften (wie `anzahlSitze` und `zylinder`)
+        und überschreiben die Methode `getAntriebsart()`, um die Antriebsart des jeweiligen Fahrzeugs anzugeben (Benzin oder Diesel).
+
+
+
+3. **Interface `Antrieb`:**
+   - Das Interface definiert eine Methode `getAntriebsart()`, die den Antriebsmechanismus eines Fahrzeugs spezifiziert.
+        Die Methode hat eine Standardimplementierung, die "Unbekannt" zurückgibt.
+        Unterklassen wie `Auto` und `Motorrad` überschreiben diese Methode mit ihrer eigenen Antriebsart.
+
+### Kommentar zu den auskommentierten Code-Segmenten:
+- Der auskommentierte Code in der `main`-Methode zeigt, wie man Fahrzeuge manuell erstellen und deren Methoden aufrufen könnte.
+    In der endgültigen Version des Codes wird jedoch eine `ArrayList` verwendet, um Fahrzeuge dynamisch hinzuzufügen und durch sie zu iterieren.
+    Die auskommentierten Teile könnten als frühe Tests oder für Debugging-Zwecke nützlich gewesen sein.
+
+---

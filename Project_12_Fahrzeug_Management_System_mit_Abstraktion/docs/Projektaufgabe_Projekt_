@@ -1,0 +1,178 @@
+ Für **Projekt 12** werde ich mich auf das Thema **Abstraktion** konzentrieren, insbesondere **abstrakte Klassen und Interfaces**.
+
+In diesem Projekt werden wir ein **Fahrzeug-Management-System** erstellen,
+ bei dem wir eine abstrakte Klasse und ein Interface verwenden, um verschiedene Fahrzeugtypen zu simulieren.
+
+  Die abstrakte Klasse wird grundlegende Funktionalitäten definieren,
+   und die spezifischen Fahrzeugtypen (wie `Auto` und `Motorrad`) werden entweder abstrakte Methoden überschreiben
+    oder ein Interface implementieren, um ihre speziellen Eigenschaften zu definieren.
+
+---
+
+### **Projekt 12: Fahrzeug-Management-System mit Abstraktion**
+
+#### **Projektbeschreibung:**
+
+In diesem Projekt geht es darum, eine allgemeine Struktur für Fahrzeuge zu schaffen,
+ bei der eine abstrakte Klasse und ein Interface zum Einsatz kommen.
+  Du wirst die Prinzipien der **Abstraktion** und **Interfaces** anwenden.
+
+
+- Eine **abstrakte Klasse** `Fahrzeug` definiert grundlegende Eigenschaften und Methoden, die alle Fahrzeuge gemeinsam haben.
+
+- Ein **Interface** `Brennstoff` spezifiziert, welche Methode für Fahrzeuge existieren soll,
+ die mit Brennstoff betrieben werden, wie z.B. `Auto`.
+
+- Die Unterklassen wie `Auto` und `Motorrad` erweitern die abstrakte Klasse `Fahrzeug` und implementieren das Interface `Brennstoff`,
+ um ihre spezifischen Eigenschaften und Methoden zu definieren.
+
+---
+
+### **Code für Abstraktion (abstrakte Klassen und Interfaces)**
+
+```java
+// Abstrakte Klasse Fahrzeug
+public abstract class Fahrzeug {
+    String marke;
+    int baujahr;
+
+    // Konstruktor
+    public Fahrzeug(String marke, int baujahr) {
+        this.marke = marke;
+        this.baujahr = baujahr;
+    }
+
+    // Abstrakte Methode - Muss in den Unterklassen implementiert werden
+    public abstract void fahren();
+
+    // Gemeinsame Methode, die in allen Fahrzeugen vorhanden ist
+    public void info() {
+        System.out.println("Marke: " + marke + ", Baujahr: " + baujahr);
+    }
+}
+
+// Interface Brennstoff - für Fahrzeuge, die mit Brennstoff betrieben werden
+public interface Brennstoff {
+    void tanken();
+}
+
+// Unterklasse Auto, die von Fahrzeug erbt und Brennstoff implementiert
+public class Auto extends Fahrzeug implements Brennstoff {
+    // Konstruktor
+    public Auto(String marke, int baujahr) {
+        super(marke, baujahr);
+    }
+
+    // Implementierung der abstrakten Methode fahren
+    @Override
+    public void fahren() {
+        System.out.println("Das Auto fährt.");
+    }
+
+    // Implementierung der Methode aus dem Interface Brennstoff
+    @Override
+    public void tanken() {
+        System.out.println("Das Auto wird mit Benzin betankt.");
+    }
+}
+
+// Unterklasse Motorrad, die von Fahrzeug erbt und Brennstoff implementiert
+public class Motorrad extends Fahrzeug implements Brennstoff {
+    // Konstruktor
+    public Motorrad(String marke, int baujahr) {
+        super(marke, baujahr);
+    }
+
+    // Implementierung der abstrakten Methode fahren
+    @Override
+    public void fahren() {
+        System.out.println("Das Motorrad fährt.");
+    }
+
+    // Implementierung der Methode aus dem Interface Brennstoff
+    @Override
+    public void tanken() {
+        System.out.println("Das Motorrad wird mit Benzin betankt.");
+    }
+}
+
+// Hauptklasse zur Demonstration
+public class FahrzeugTest {
+    public static void main(String[] args) {
+        // Erstellen von Fahrzeugobjekten
+        Fahrzeug auto = new Auto("Volkswagen", 2020);
+        Fahrzeug motorrad = new Motorrad("Honda", 2018);
+
+        // Aufrufen der gemeinsamen Methode
+        auto.info();
+        motorrad.info();
+
+        // Aufrufen der spezifischen Methode für jedes Fahrzeug
+        auto.fahren();
+        motorrad.fahren();
+
+        // Interaktion mit der Brennstofftanker-Methode
+        ((Brennstoff) auto).tanken();
+        ((Brennstoff) motorrad).tanken();
+    }
+}
+```
+
+---
+
+### **Erklärung des Projekts:**
+
+1. **Abstrakte Klasse `Fahrzeug`:**
+   - Die abstrakte Klasse `Fahrzeug` definiert grundlegende Eigenschaften wie `marke` und `baujahr`, die für alle Fahrzeuge gelten.
+   - Sie enthält auch eine abstrakte Methode `fahren()`, die in den Unterklassen implementiert werden muss,
+    sowie eine konkrete Methode `info()`, die für alle Fahrzeugtypen gleich ist.
+
+
+2. **Interface `Brennstoff`:**
+   - Das Interface `Brennstoff` definiert eine Methode `tanken()`, die von Fahrzeugen,
+    die mit Brennstoff betrieben werden, implementiert werden muss.
+
+
+3. **Unterklassen `Auto` und `Motorrad`:**
+   - Beide Klassen erben von der abstrakten Klasse `Fahrzeug` und implementieren das Interface `Brennstoff`.
+   - Sie müssen die abstrakte Methode `fahren()` und die Methode `tanken()` aus dem Interface implementieren,
+    um ihren spezifischen Betrieb zu definieren.
+
+
+4. **Polymorphismus (Optional):**
+   - Auch hier können wir Polymorphismus verwenden, indem wir ein `Fahrzeug`-Objekt erstellen und Methoden aufrufen,
+    die unterschiedlich in den Unterklassen implementiert werden (z.B. `fahren()` und `tanken()`).
+
+---
+
+### **Ausgabe:**
+
+Wenn du das Programm ausführst, sieht die Ausgabe so aus:
+
+```
+Marke: Volkswagen, Baujahr: 2020
+Marke: Honda, Baujahr: 2018
+Das Auto fährt.
+Das Motorrad fährt.
+Das Auto wird mit Benzin betankt.
+Das Motorrad wird mit Benzin betankt.
+```
+
+---
+
+### **Was haben wir hier gelernt?**
+
+- **Abstrakte Klassen**: Wir haben eine abstrakte Klasse `Fahrzeug` erstellt, die allgemeine Eigenschaften und Methoden definiert,
+ die von den Unterklassen geerbt und erweitert werden.
+
+- **Interfaces**: Das Interface `Brennstoff` stellt sicher, dass alle Fahrzeuge, die mit Brennstoff betrieben werden,
+ die Methode `tanken()` implementieren müssen.
+
+
+- **Abstraktion**: Die grundlegende Struktur von Fahrzeugen wird durch die abstrakte Klasse definiert,
+ aber die spezifische Implementierung erfolgt in den Unterklassen, was die Flexibilität und Erweiterbarkeit des Systems erhöht.
+
+---
+
+Mit diesem Projekt hast du die Prinzipien der **Abstraktion** und **Interfaces** gut angewendet.
+Du kannst das Projekt weiter ausbauen, indem du neue Fahrzeugtypen hinzufügst oder zusätzliche Methoden für jedes Fahrzeug implementierst.

@@ -1,0 +1,141 @@
+Hier ist die aktualisierte Dokumentation für die Klasse `Bank`, die deine Änderungen berücksichtigt. Ich habe die Methoden- und Attributnamen entsprechend aktualisiert und Kommentare hinzugefügt.
+
+---
+
+# Dokumentation für die Klasse `Bank`
+
+## Übersicht
+
+Die Klasse `Bank` verwaltet eine statische Liste von Bankkonten und ermöglicht grundlegende Banktransaktionen wie Einzahlungen, Abhebungen, das Finden von Konten und das Drucken von Kontoinformationen.
+
+## Attribute
+
+- `public static ArrayList<BankKonto> Liste_der_BankKonten`: Eine statische Liste, die alle Bankkonten der Bank speichert.
+
+## Methoden
+
+### 1. `void addKonto(BankKonto neuesKonto)`
+
+Fügt ein neues `BankKonto`-Objekt zur Liste `Liste_der_BankKonten` hinzu.
+
+**Parameter:**
+- `neuesKonto`: Das `BankKonto`-Objekt, das hinzugefügt werden soll.
+
+**Beispiel:**
+```java
+Bank meineBank = new Bank();
+BankKonto neuesKonto = new BankKonto(1, "Max Mustermann", 1000.0);
+meineBank.addKonto(neuesKonto); // Fügt das Konto zur Bank hinzu
+```
+
+### 2. `void loescheKonto(int kontonummer)`
+
+Löscht ein Bankkonto aus der Liste anhand der angegebenen Kontonummer.
+
+**Parameter:**
+- `kontonummer`: Die Kontonummer des zu löschenden Kontos.
+
+**Funktionsweise:**
+- Sucht das Konto mit der angegebenen Kontonummer.
+- Wenn das Konto gefunden wird, wird es aus der Liste entfernt und eine Bestätigungsmeldung ausgegeben.
+- Wenn das Konto nicht gefunden wird, wird eine Fehlermeldung ausgegeben.
+
+**Beispiel:**
+```java
+meineBank.loescheKonto(1); // Löscht das Konto mit Kontonummer 1
+```
+
+### 3. `void printAlleKonten()`
+
+Gibt die Details aller Bankkonten in der Liste `Liste_der_BankKonten` aus.
+
+**Funktionsweise:**
+- Überprüft, ob die Liste leer ist.
+- Wenn die Liste leer ist, wird eine entsprechende Nachricht ausgegeben.
+- Andernfalls wird für jedes Konto in der Liste die Methode `printKontoDetails()` aufgerufen, um die Kontoinformationen anzuzeigen.
+
+**Beispiel:**
+```java
+meineBank.printAlleKonten(); // Gibt die Details aller Konten aus
+```
+
+### 4. `BankKonto findeKonto(int kontonummer)`
+
+Sucht ein Bankkonto anhand der Kontonummer und gibt das entsprechende `BankKonto`-Objekt zurück.
+
+**Parameter:**
+- `kontonummer`: Die Kontonummer des gesuchten Kontos.
+
+**Rückgabewert:**
+- Gibt das gefundene `BankKonto`-Objekt zurück oder `null`, wenn das Konto nicht gefunden wird.
+
+**Beispiel:**
+```java
+BankKonto gefundenesKonto = meineBank.findeKonto(1); // Sucht Konto 1
+```
+
+### 5. `void bankEinzahlen(int kontonummer, double betrag)`
+
+Führt eine Einzahlung auf das angegebene Konto durch.
+
+**Parameter:**
+- `kontonummer`: Die Kontonummer des Kontos, auf das eingezahlt werden soll.
+- `betrag`: Der Betrag, der eingezahlt werden soll.
+
+**Funktionsweise:**
+- Sucht das Konto mit der angegebenen Kontonummer.
+- Wenn das Konto gefunden wird, wird die Methode `kontoEinzahlung(betrag)` aufgerufen und eine Bestätigungsmeldung ausgegeben.
+- Gibt den neuen Kontostand nach der Einzahlung aus.
+
+**Beispiel:**
+```java
+meineBank.bankEinzahlen(1, 500.0); // Einzahlung von 500 Euro auf Konto 1
+```
+
+### 6. `void bankAbhebung(int kontonummer, double betrag)`
+
+Führt eine Abhebung von dem angegebenen Konto durch.
+
+**Parameter:**
+- `kontonummer`: Die Kontonummer des Kontos, von dem abgehoben werden soll.
+- `betrag`: Der Betrag, der abgehoben werden soll.
+
+**Funktionsweise:**
+- Sucht das Konto mit der angegebenen Kontonummer.
+- Wenn das Konto gefunden wird, wird die Methode `kontoAbheben(betrag)` aufgerufen und eine Bestätigungsmeldung ausgegeben.
+- Gibt den neuen Kontostand nach der Abhebung aus.
+
+**Beispiel:**
+```java
+meineBank.bankAbhebung(1, 200.0); // Abhebung von 200 Euro von Konto 1
+```
+
+### 7. `void kontostandAnzeigen(int kontonummer)`
+
+Zeigt den aktuellen Kontostand des angegebenen Kontos an.
+
+**Parameter:**
+- `kontonummer`: Die Kontonummer des Kontos, dessen Kontostand angezeigt werden soll.
+
+**Funktionsweise:**
+- Sucht das Konto mit der angegebenen Kontonummer.
+- Wenn das Konto gefunden wird, wird der Kontostand angezeigt.
+- Gibt eine Fehlermeldung aus, wenn das Konto nicht gefunden wird.
+
+**Beispiel:**
+```java
+meineBank.kontostandAnzeigen(1); // Zeigt den Kontostand von Konto 1 an
+```
+
+## Zusammenfassung der Programmlogik
+
+Die Klasse `Bank` bietet grundlegende Funktionalitäten zur Verwaltung von Bankkonten, einschließlich:
+- Hinzufügen und Löschen von Konten.
+- Durchführen von Einzahlungen und Abhebungen.
+- Anzeigen des Kontostands und der Kontoinformationen.
+
+Die statische Liste `Liste_der_BankKonten` speichert alle Bankkonten, und jede Methode ermöglicht spezifische Interaktionen mit diesen Konten.
+
+---
+
+Diese Dokumentation sollte nun alle Änderungen widerspiegeln und für die Klasse `Bank` vollständig sein. Lass mich wissen, falls du noch weitere Anpassungen benötigst!

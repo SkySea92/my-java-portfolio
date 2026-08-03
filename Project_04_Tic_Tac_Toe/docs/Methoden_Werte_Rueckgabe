@@ -1,0 +1,30 @@
+
+
+Rückgabe der Methode:
+
+Diese Methode gibt ein int[] Array zurück, das zwei Werte enthält: die Zeile (row) und die Spalte (col),
+ die der Spieler gewählt hat. Das Array wird an den Aufrufer der Methode zurückgegeben.
+
+Wer ruft diese Methode auf? In der Regel wird makeMove von einer anderen Klasse aufgerufen,
+ die das Tic-Tac-Toe-Spiel verwaltet, z.B. das Hauptspiel-Management oder der Spiel-Controller.
+
+  Diese andere Klasse oder Methode verwendet die zurückgegebenen Zeilen- und Spaltenwerte,
+   um das Spielbrett zu aktualisieren und die Logik für den Spielzug weiterzuführen.
+
+2. Methode: getSymbol
+java
+Code kopieren
+public char getSymbol() {
+    return symbol;
+}
+
+Rückgabe der Methode:
+Diese Methode gibt das Symbol des Spielers zurück (X oder O), das in einem char gespeichert ist.
+Wer ruft diese Methode auf? Ähnlich wie bei makeMove wird getSymbol von anderen Klassen oder Methoden aufgerufen, die den Spieler oder das Spiel verwalten.
+ Die zurückgegebene Symbolinformation wird verwendet, um anzuzeigen, welches Symbol der Spieler im Spiel verwendet oder um Spielzüge zu analysieren.
+
+Zusammenfassung
+In beiden Fällen wird das Ergebnis der Methode an den Aufrufer zurückgegeben.
+ Bei makeMove ist das Ergebnis die Position auf dem Spielbrett,
+  und bei getSymbol ist es das Symbol des Spielers.
+  Der Aufrufer, meistens eine andere Klasse, nutzt diese Informationen, um das Spiel zu verwalten und zu aktualisieren.

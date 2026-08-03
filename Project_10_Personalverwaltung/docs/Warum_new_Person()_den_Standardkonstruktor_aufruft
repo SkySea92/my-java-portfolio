@@ -1,0 +1,64 @@
+Der Grund, warum der Standardkonstruktor aufgerufen wird, wenn du `new Person()` schreibst, liegt im Design von Konstruktoren in Java.
+ Wenn du eine neue Instanz einer Klasse erstellst, wird automatisch ein Konstruktor aufgerufen,
+  um das Objekt zu initialisieren. Die Rolle des Konstruktors besteht also darin, den Zustand des neuen Objekts festzulegen.
+
+
+### Warum `new Person()` den Standardkonstruktor aufruft
+
+1. **Konstruktoren und `new`-Operator**: Der `new`-Operator in Java erstellt eine neue Instanz (ein Objekt) der Klasse.
+
+ Jedes Mal, wenn ein neues Objekt einer Klasse erzeugt wird, muss Java einen Konstruktor aufrufen, um es zu initialisieren.
+
+
+
+2. **Parameterlose Konstruktoren**: Wenn du `new Person()` ohne Parameter aufrufst,
+ wird Java nach einem Konstruktor suchen, der ebenfalls keine Parameter hat, also dem Standardkonstruktor `public Person()`.
+
+  Der Compiler weiß, dass dies der passende Konstruktor für diesen Aufruf ist und führt ihn daher aus.
+
+
+
+3. **Initialisierung des Objekts**: Der Standardkonstruktor enthält Anweisungen,
+ die den Zustand des neuen Objekts festlegen,
+  in deinem Fall die Werte `Name = "Max Mustermann"`, `Alter = 22`, und `Wohnort = "Unbekannt"`.
+
+   Sobald dieser Konstruktor ausgeführt wird, ist das neue Objekt vollständig initialisiert und bereit zur Verwendung.
+
+
+
+### Zusammengefasst:
+`new Person()` ruft also den parameterlosen Konstruktor `public Person()` auf,
+ da Java bei der Erstellung eines neuen Objekts immer einen Konstruktor benötigt, um die Anfangswerte des Objekts zu setzen.
+ -------------------------
+ public class Person {
+
+     // Standardkonstruktor, der ein Person-Objekt mit Standardwerten erstellt.
+     public Person() {
+         Name = "Max Mustermann";
+         Alter = 22;
+         Wohnort = "Unbekannt";
+     }
+
+
+     public void printPersonInfo() {
+             System.out.println("Name: " + Name);
+             System.out.println("Alter: " + Alter);
+             System.out.println("Wohnort: " + Wohnort);
+             System.out.println("");
+         }
+
+
+
+  public static void main(String[] args) {
+
+ // Erstellt ein neues Person-Objekt mit dem Standardkonstruktor
+         Person standardPerson = new Person();
+
+
+ // Gibt die Informationen der standardPerson mit den Standardwerten aus
+         standardPerson.printPersonInfo();
+
+
+    }
+}
+

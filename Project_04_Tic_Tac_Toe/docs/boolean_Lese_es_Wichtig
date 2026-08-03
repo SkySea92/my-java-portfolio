@@ -1,0 +1,150 @@
+    Klasse Player Code Abschnitt
+    -------------------------------
+
+    public int[] makeMove(Scanner scanner, char[][] board) {
+
+        int row = -1, col = -1; // Variablen für Zeile und Spalte, initialisiert auf -1
+
+        boolean validMove = false; // Flag, um zu überprüfen, ob der Zug gültig ist
+
+
+        // Schleife, bis ein gültiger Zug eingegeben wird
+
+        do {
+
+            try {
+
+                // Spieler wird nach der Zeile gefragt, in die er setzen möchte
+
+                System.out.println(name + ", wo möchtest du dein " + symbol + " platzieren?");
+
+                System.out.print("Zeile (1-3): ");
+
+                row = scanner.nextInt() - 1; // Umwandlung der Benutzer-Eingabe (1-3) in einen Array-Index (0-2)
+
+
+                // Spieler wird nach der Spalte gefragt, in die er setzen möchte
+
+                System.out.print("Spalte (1-3): ");
+
+                col = scanner.nextInt() - 1; // Umwandlung der Benutzer-Eingabe (1-3) in einen Array-Index (0-2)
+
+
+                // Überprüfen, ob die eingegebene Position innerhalb des gültigen Bereichs (0-2) liegt
+
+                if (row >= 0 && row < 3 && col >= 0 && col < 3) {
+
+                    // Überprüfen, ob das Feld auf dem Brett leer ist (' ')
+
+                    if (board[row][col] == ' ') {
+
+                        // Zug ist gültig
+
+                        validMove = true;
+
+                    } else {
+
+                        // Feld ist bereits besetzt
+
+                        System.out.println("Das Feld ist schon belegt. Bitte wähle ein anderes Feld.");
+
+                    }
+
+                } else {
+
+                    // Ungültige Eingabe, da Zeile oder Spalte außerhalb des Bereichs liegt
+
+                    System.out.println("Ungültige Eingabe. Zeile und Spalte müssen zwischen 1 und 3 liegen.");
+
+                }
+
+            } catch (InputMismatchException e) {
+
+                // Fehlerbehandlung bei falscher Eingabe (kein Integer eingegeben)
+
+                System.out.println("Ungültige Eingabe. Bitte geben Sie eine Zahl ein.\n");
+
+                scanner.next(); // Konsumieren der fehlerhaften Eingabe, um einen neuen Versuch zu ermöglichen
+
+            }
+
+        } while (!validMove); // Wiederhole, bis ein gültiger Zug gemacht wurde
+
+
+        // Rückgabe der gewählten Zeile und Spalte
+
+        // public int[] makeMove(Scanner scanner, char[][] board)
+
+        return new int[] { row, col };
+
+    }
+
+------------------------------------------------------------------------
+
+Das mit dem Boolean verwirrt mein Kopf erst haben wir die variabel als false
+
+boolean validMove = false;
+
+Dann sage ich mach die Schleife solange diese Bedienung nicht erfüllt ist?
+
+while (!validMove)
+
+Das heißt das Gegenteil von false wäre true?
+
+Und wenn ich das deklariere am ende der schleife wenn ein Zug gültig ist dann
+
+validMove = true;
+
+und die schleife wird beendet.......
+
+die sollte doch die Schleife weitergehen weil
+ (!validMove) = true
+ aber statt weiterzumachen beendet es.
+ ----------------------
+
+Lass uns die Logik der Schleife noch einmal klarstellen, um sicherzugehen, dass du das richtig verstehst:
+
+boolean Regel:  Nicht gleich	!=	................ a != b
+
+### Schleifenbedingung
+
+Die Schleifenbedingung lautet:
+
+```java
+while (!validMove);
+```
+
+- **`!validMove`**: Das ist das Gegenteil von `validMove`.
+  - Wenn `validMove` `false` ist, dann ist `!validMove` `true`.
+  - Wenn `validMove` `true` ist, dann ist `!validMove` `false`.
+
+### Schleifenverhalten
+
+1. **Initialzustand:**
+   - Am Anfang ist `validMove` `false`.
+   - Die Schleifenbedingung `!validMove` ist also `true`, weil `!false` gleich `true` ist.
+    - !validMove(false) -> Gegenteil von false  ==> true.  Schleife bedingung versteht dann Bedingung ist (true/Wahr/Richtig).
+   - Daher wird die Schleife ausgeführt.
+
+2. **In der Schleife:**
+   - Der Benutzer gibt Werte ein, und die Eingaben werden validiert.
+   - Wenn die Eingaben gültig sind, setzt die Methode `validMove` auf `true`:
+
+     ```java
+     validMove = true;
+     ```
+
+3. **Nach der Modifikation von `validMove`:**
+   - Bei der nächsten Überprüfung der Schleifenbedingung:
+     - `validMove` ist jetzt `true` das innerhalb der Schleife gesetzt worden ist.
+     - Schleifenbedingung `!validMove` ist also `false`(falsch,nicht mehr gültig)........ (weil `!true` gleich `false` ist). Gegenteil von true -> false.
+        - Da die Schleifenbedingung `false` ist, wird die Schleife beendet.
+
+### Zusammenfassung
+
+- **Schleife wird fortgesetzt**, solange die Bedingung `while (!validMove)` `true` ist.
+- **`validMove` wird innerhalb der Schleife auf `true` gesetzt**, was dazu führt, dass die Bedingung `!validMove` auf `false` wechselt.
+- **Wenn die Bedingung `false` wird**, beendet sich die Schleife.
+
+Also, **die Schleife wird beendet**, sobald `validMove` auf `true` gesetzt wird, weil die Bedingung `!validMove` dann `false` ist
+ und die Schleife nicht mehr fortgesetzt wird.

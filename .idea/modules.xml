@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/Project_01_Taschenrechner/Project_01_Taschenrechner.iml" filepath="$PROJECT_DIR$/Project_01_Taschenrechner/Project_01_Taschenrechner.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_02_Temperaturkonverter/Project_02_Temperaturkonverter.iml" filepath="$PROJECT_DIR$/Project_02_Temperaturkonverter/Project_02_Temperaturkonverter.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_03_Ratespiel/Project_03_Ratespiel.iml" filepath="$PROJECT_DIR$/Project_03_Ratespiel/Project_03_Ratespiel.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_04_Tic_Tac_Toe/Project_04_Tic_Tac_Toe.iml" filepath="$PROJECT_DIR$/Project_04_Tic_Tac_Toe/Project_04_Tic_Tac_Toe.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_05_Summe_A_und_B/Project_05_Summe_A_und_B.iml" filepath="$PROJECT_DIR$/Project_05_Summe_A_und_B/Project_05_Summe_A_und_B.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_06_String_umkehren/Project_06_String_umkehren.iml" filepath="$PROJECT_DIR$/Project_06_String_umkehren/Project_06_String_umkehren.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_07_Banking_System/Project_07_Banking_System.iml" filepath="$PROJECT_DIR$/Project_07_Banking_System/Project_07_Banking_System.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_08_Studenten_Verwaltungssystem/Project_08_Studenten_Verwaltungssystem.iml" filepath="$PROJECT_DIR$/Project_08_Studenten_Verwaltungssystem/Project_08_Studenten_Verwaltungssystem.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_09_OOP_Masterprojekt_Banking_Studenten_Verwaltung/Project_09_OOP_Masterprojekt_Banking_Studenten_Verwaltung.iml" filepath="$PROJECT_DIR$/Project_09_OOP_Masterprojekt_Banking_Studenten_Verwaltung/Project_09_OOP_Masterprojekt_Banking_Studenten_Verwaltung.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_10_Personalverwaltung/Project_10_Personalverwaltung.iml" filepath="$PROJECT_DIR$/Project_10_Personalverwaltung/Project_10_Personalverwaltung.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_11_Tiere_im_Zoo/Project_11_Tiere_im_Zoo.iml" filepath="$PROJECT_DIR$/Project_11_Tiere_im_Zoo/Project_11_Tiere_im_Zoo.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_12_Fahrzeug_Management_System_mit_Abstraktion/Project_12_Fahrzeug_Management_System_mit_Abstraktion.iml" filepath="$PROJECT_DIR$/Project_12_Fahrzeug_Management_System_mit_Abstraktion/Project_12_Fahrzeug_Management_System_mit_Abstraktion.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_13_/Project_13_.iml" filepath="$PROJECT_DIR$/Project_13_/Project_13_.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_14_/Project_14_.iml" filepath="$PROJECT_DIR$/Project_14_/Project_14_.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_15_/Project_15_.iml" filepath="$PROJECT_DIR$/Project_15_/Project_15_.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project_16_/Project_16_.iml" filepath="$PROJECT_DIR$/Project_16_/Project_16_.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Projekt_17_/Projekt_17_.iml" filepath="$PROJECT_DIR$/Projekt_17_/Projekt_17_.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Projekt_18_/Projekt_18_.iml" filepath="$PROJECT_DIR$/Projekt_18_/Projekt_18_.iml" />
+      <module fileurl="file://$PROJECT_DIR$/my-java-portfolio.iml" filepath="$PROJECT_DIR$/my-java-portfolio.iml" />
+    </modules>
+  </component>
+</project>

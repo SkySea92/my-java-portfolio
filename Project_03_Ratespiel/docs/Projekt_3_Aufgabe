@@ -1,0 +1,13 @@
+Projekt 3	Ein Ratespiel erstellen
+
+Beschreibung:	Bei diesem Projekt muss der Benutzer eine vom Computer generierte Zufallszahl erraten.
+ Bei jedem Fehlversuch zeigt der Computer an, dass es sich um eine falsche Vermutung handelt.
+
+
+Erforderliche Kenntnisse:	Grundkenntnisse der Java-Syntax und Datentypen,
+ Verständnis grundlegender Rechenoperationen, Vertrautheit mit Benutzer-Ein-/Ausgabe. GUI-Programmierung ist ein zusätzlicher Vorteil.
+
+
+Erwartetes Ergebnis:	Das Projekt fordert die Benutzer auf, die Zahl zu erraten.
+
+Zusätzliche Herausforderungen:	Fügen Sie Funktionen wie Timer, Punktesystem und Schwierigkeitsstufen hinzu.

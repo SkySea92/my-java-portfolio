@@ -1,0 +1,62 @@
+### Projekt 9: **OOP-Masterprojekt – Banking & Studenten-Verwaltung**
+Dieses Projekt wird in Phasen unterteilt und wir werden in jeder Phase verschiedene Aspekte der objektorientierten Programmierung behandeln:
+
+---
+
+#### **Modul 1: Bankkonto-Verwaltung**
+**Fokus:** Statische und nicht-statische Methoden, Konstruktoren, Klassenkommunikation
+- **Klassen:**
+  - `BankAccount`: Attribute `accountNumber`, `balance`, `accountHolderName` (nicht-statisch)
+  - `Bank`: Statische Methoden zur Verwaltung aller Konten (`addAccount`, `findAccount`, etc.)
+- **Ziele:**
+  - **Konto erstellen:** `BankAccount`-Objekte initialisieren und Daten über den Konstruktor setzen.
+  - **Getter und Setter:** Methoden verwenden, um private Felder zu manipulieren.
+  - **Statische Methoden**: `Bank`-Klasse als Verwalter aller Konten (Suche nach Konten, Abfragen, etc.)
+
+---
+
+#### **Modul 2: Transaktionen (Erweiterung des Banking-Moduls)**
+**Fokus:** Methodenüberladung, Fehlerbehandlung
+- **Klassen:**
+  - `Transaction`: Methoden wie `deposit`, `withdraw` und `transfer` mit Überladung für verschiedene Parameterkombinationen.
+  - `Bank`: Statische Verwaltung aller Transaktionen.
+- **Ziele:**
+  - **Einzahlen/Abheben**: Verwende Methodenüberladung, um einzuzahlen, abzuheben und zu prüfen, ob die Transaktion gültig ist.
+  - **Überweisungen**: Erstelle komplexe Überweisungslogiken zwischen verschiedenen `BankAccount`-Objekten.
+
+---
+
+#### **Modul 3: Studentenverwaltung**
+**Fokus:** Verwendung von Listen, Kommunikation zwischen Klassen
+- **Klassen:**
+  - `Student`: Attribute wie `studentID`, `name`, `grades` (Liste der Noten).
+  - `Course`: Attribute wie `courseName`, `students` (Liste der `Student`-Objekte).
+- **Ziele:**
+  - **Student hinzufügen/entfernen**: Methoden, um Studenten in einen Kurs aufzunehmen oder zu entfernen.
+  - **Notenverwaltung**: Noten hinzufügen und Durchschnitt berechnen.
+  - **Klassenkommunikation**: `Student`-Klassenobjekte als Teil der `Course`-Objekte verwalten.
+
+---
+
+#### **Modul 4: Erweiterungen und Kombination**
+**Fokus:** Fortgeschrittene OOP-Techniken und Klassenhierarchie
+- **Ideen:**
+
+  - **Vererbung:** Erstelle spezielle Bankkonten (z.B. `SavingsAccount` und `CheckingAccount`)
+   oder Studententypen (z.B. `GraduateStudent`, `UndergraduateStudent`).
+
+  - **Polymorphismus:** Unterschiedliche Konto- oder Studententypen mit gemeinsamen Methoden (überschreiben).
+  - **Zusammenführung:** Eine Methode in `01_Java_Beginning.C_Classes_Excercises.Java_Exceptions.Excercise_1.C_Classes_Excercises.Java_Exceptions.Excercise_2.Main`, um entweder Konten- oder Studentendaten zu verwalten.
+
+---
+
+### Zusammenfassung der zu lernenden Themen:
+1. **Statische vs. nicht-statische Methoden**: Wann verwende ich welche Methode?
+2. **Getter und Setter**: Datensicherheit durch Zugriffsbeschränkung.
+3. **Konstruktoren**: Wie initialisiere ich Objekte sauber?
+4. **Methodenüberladung**: Gleiche Methode mit verschiedenen Parametern.
+5. **Vererbung und Polymorphismus**: Unterschiedliche Klassen, die sich ähnlich verhalten.
+6. **Kommunikation zwischen Klassen**: Objekte in anderen Objekten verwenden (z.B. `Student` in `Course`).
+
+---
+

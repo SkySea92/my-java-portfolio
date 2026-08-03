@@ -1,0 +1,36 @@
+# Dokumentation: Summe A + B
+
+## 1. Überblick
+
+"Summe A + B" ist ein einfaches Java-Programm, das es Benutzern ermöglicht, zwei ganze Zahlen einzugeben und deren Summe zu berechnen.
+ Das Programm demonstriert grundlegende Java-Konzepte wie Benutzereingabe, Variablen, arithmetische Operationen und formatierte Ausgabe.
+----------------------------------------------------------------------------------------------------------------------------------------------
+## 2. Technische Details
+
+### 2.1 Programmstruktur
+- **Hauptklasse**: `Summe_A_und_B`
+- **Hauptmethode**: `public static void main(String[] args)`
+
+### 2.2 Verwendete Java-Konzepte
+- Import von Klassen (`java.util.Scanner`)
+- Erstellung und Verwendung von Scanner-Objekten
+- Benutzereingabe mit `nextInt()`
+- Variablendeklaration und -zuweisung
+- Arithmetische Operationen (Addition)
+- Konsolenausgabe mit `System.out.println()`, `System.out.print()` und `System.out.printf()`
+
+### 2.3 Datenfluss
+1. Benutzereingabe der ersten Zahl (Variable A)
+2. Benutzereingabe der zweiten Zahl (Variable B)
+3. Berechnung der Summe
+4. Ausgabe des Ergebnisses
+
+### 2.4 Fehlerbehandlung
+Das aktuelle Programm enthält keine spezielle Fehlerbehandlung. Bei Eingabe von nicht-ganzzahligen Werten kann es zu Laufzeitfehlern kommen.
+----------------------------------------------------------------------------------------------------------------------------------------------
+## 3. Mögliche Erweiterungen
+- Implementierung von Fehlerbehandlung für ungültige Eingaben
+- Erweiterung auf andere arithmetische Operationen (Subtraktion, Multiplikation, Division)
+- Hinzufügen einer Schleife, um mehrere Berechnungen durchzuführen
+
+-------------------------------------------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,137 @@
+### **Projekt 11: Tiere im Zoo**
+
+In diesem Projekt werden wir ein paar Tiere im Zoo simulieren.
+
+ Du wirst die grundlegenden Konzepte von Vererbung und Polymorphismus sehen, indem du eine allgemeine Klasse `Tier` erstellst
+  und dann Unterklassen für spezielle Tiere wie `Hund` und `Katze` hinzufügst.
+
+
+#### **1. Vererbung:**
+- Die Klasse `Tier` enthält allgemeine Eigenschaften und Methoden für alle Tiere.
+- `Hund` und `Katze` erben von der Klasse `Tier` und können eigene spezifische Implementierungen haben.
+
+#### **2. Polymorphismus:**
+- Polymorphismus kommt ins Spiel, wenn wir die Methode `lautGeben()`
+ sowohl in der Klasse `Tier` als auch in den Unterklassen `Hund` und `Katze` überschreiben.
+
+
+---
+
+### **Code für Vererbung und Polymorphismus**
+
+```java
+// Basisklasse Tier
+public class Tier {
+    String name;
+    int alter;
+
+    // Konstruktor
+    public Tier(String name, int alter) {
+        this.name = name;
+        this.alter = alter;
+    }
+
+    // Allgemeine Methode für alle Tiere
+    public void lautGeben() {
+        System.out.println("Das Tier macht ein Geräusch.");
+    }
+
+    public void info() {
+        System.out.println("Name: " + name + ", Alter: " + alter);
+    }
+}
+
+// Unterklasse Hund, die von Tier erbt
+public class Hund extends Tier {
+    // Konstruktor
+    public Hund(String name, int alter) {
+        super(name, alter);  // Aufruf des Konstruktors der Basisklasse
+    }
+
+    // Überschreiben der Methode lautGeben
+    @Override
+    public void lautGeben() {
+        System.out.println("Der Hund bellt.");
+    }
+}
+
+// Unterklasse Katze, die von Tier erbt
+public class Katze extends Tier {
+    // Konstruktor
+    public Katze(String name, int alter) {
+        super(name, alter);  // Aufruf des Konstruktors der Basisklasse
+    }
+
+    // Überschreiben der Methode lautGeben
+    @Override
+    public void lautGeben() {
+        System.out.println("Die Katze miaut.");
+    }
+}
+
+// Hauptklasse zum Testen des Verhaltens
+public class Zoo {
+    public static void main(String[] args) {
+        // Erstellen von Objekten der Unterklassen
+        Tier hund = new Hund("Bello", 5);
+        Tier katze = new Katze("Miau", 3);
+
+        // Polymorphismus: unterschiedliche Lautäußerungen für Hunde und Katzen
+        hund.lautGeben();  // Hund bellt
+        katze.lautGeben(); // Katze miaut
+
+        // Ausgabe der allgemeinen Informationen
+        hund.info();
+        katze.info();
+    }
+}
+```
+
+---
+
+### **Erklärung des Projekts:**
+
+1. **Vererbung:**
+   - Die Klasse `Tier` ist die **Oberklasse** (oder Basisklasse). Sie hat allgemeine Eigenschaften wie `name` und `alter`,
+    sowie eine Methode `lautGeben()`, die ein allgemeines Geräusch für jedes Tier ausgibt.
+
+   - Die Klassen `Hund` und `Katze` sind **Unterklassen** (oder abgeleitete Klassen),
+    die von `Tier` erben. Sie haben ihre eigene Implementierung der Methode `lautGeben()`,
+     um für jedes Tier spezifische Geräusche auszugeben.
+
+
+2. **Polymorphismus:**
+   - Im `Zoo`-Programm verwenden wir **Polymorphismus**, wenn wir die Methode `lautGeben()` für Objekte der Klasse `Tier` aufrufen.
+    Auch wenn die Objekte `hund` und `katze` in der `Tier`-Variablen gespeichert sind,
+     wird die Methode aus der jeweiligen Unterklasse (`Hund` oder `Katze`) aufgerufen.
+
+   - Das bedeutet, dass die Methode `lautGeben()` für `Hund` und `Katze` jeweils unterschiedlich funktioniert,
+    was der **polymorphe** Charakter von OOP ist.
+
+---
+
+### **Ausgabe:**
+
+Wenn du das Programm ausführst, sieht die Ausgabe so aus:
+
+```
+Der Hund bellt.
+Die Katze miaut.
+Name: Bello, Alter: 5
+Name: Miau, Alter: 3
+```
+
+---
+
+### **Was haben wir hier gelernt?**
+
+- **Vererbung**: Die Klassen `Hund` und `Katze` erben von der Basisklasse `Tier` und können deren Methoden verwenden und auch überschreiben.
+
+- **Polymorphismus**: Wir können eine Methode mit dem gleichen Namen (`lautGeben()`) in unterschiedlichen Klassen überschreiben,
+ sodass jedes Tier seinen eigenen "Laut" gibt, selbst wenn wir den gleichen Methodennamen verwenden.
+
+---
+
+Mit diesem Projekt hast du die Prinzipien der **Vererbung** und **Polymorphismus** gut umgesetzt.
+ Du kannst dieses Konzept nun weiter ausbauen, indem du mehr Tiere hinzufügst oder neue Methoden in den Unterklassen überschreibst,
+  um weitere Aspekte von Polymorphismus und Vererbung zu testen.

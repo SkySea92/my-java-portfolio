@@ -1,0 +1,189 @@
+## **Dokumentation für das Fahrzeug-Management-System**
+
+
+### **1. Einleitung**
+
+Das **Fahrzeug-Management-System** ist eine Java-Anwendung, die sich auf das Konzept der **Abstraktion** konzentriert,
+ indem sie eine abstrakte Klasse `Fahrzeug` und ein Interface `Antrieb` verwendet,
+  um verschiedene Fahrzeugtypen wie **Autos** und **Motorräder** zu modellieren.
+
+   Das System demonstriert die Anwendung von abstrakten Klassen und Interfaces in der objektorientierten Programmierung
+    und bietet eine einfache Struktur zur Verwaltung und Interaktion mit verschiedenen Fahrzeugtypen.
+
+
+
+### **2. Systemübersicht**
+Das System basiert auf drei Hauptkomponenten:
+- Eine abstrakte Klasse `Fahrzeug`, die grundlegende Eigenschaften und Methoden für alle Fahrzeugtypen bereitstellt.
+- Ein Interface `Antrieb`, das eine Methode für die Antriebsart eines Fahrzeugs definiert.
+- Zwei konkrete Fahrzeugtypen: `Auto` und `Motorrad`, die von der abstrakten Klasse `Fahrzeug` erben und das Interface `Antrieb` implementieren.
+
+
+
+### **3. Architektur**
+
+#### **3.1. Abstrakte Klasse `Fahrzeug`**
+
+Die Klasse `Fahrzeug` dient als Grundgerüst für alle Fahrzeugtypen.
+
+ Sie enthält die gemeinsamen Eigenschaften wie Marke, Modell und Baujahr, sowie eine abstrakte Methode `zeigeDetails()`,
+  die von den Unterklassen überschrieben werden muss.
+
+
+- **Eigenschaften**:
+  - `Marke`: Marke des Fahrzeugs (z.B. "BMW", "Mercedes").
+  - `Modell`: Modellbezeichnung des Fahrzeugs (z.B. "3er", "SSA").
+  - `Baujahr`: Das Baujahr des Fahrzeugs.
+
+
+- **Methoden**:
+  - `starteFahrzeug()`: Gibt eine Nachricht aus, dass das Fahrzeug gestartet wurde.
+  - `zeigeDetails()`: Abstrakte Methode, die in den Unterklassen überschrieben werden muss, um die Fahrzeugdetails anzuzeigen.
+
+
+- **Konstruktor**:
+  - Der Konstruktor der Klasse `Fahrzeug` nimmt die `Marke`, das `Modell` und das `Baujahr` als Parameter entgegen
+    und initialisiert die entsprechenden Felder.
+
+
+#### **3.2. Interface `Antrieb`**
+
+Das Interface `Antrieb` stellt die Methode `getAntriebsart()` bereit, die von allen Fahrzeugklassen implementiert wird,
+ die einen spezifischen Antriebstyp haben. Diese Methode gibt den Antriebstyp eines Fahrzeugs zurück (z.B. "Benzin", "Diesel").
+
+
+- **Methoden**:
+  - `getAntriebsart()`: Gibt den Antriebstyp des Fahrzeugs zurück. Die Standardimplementierung gibt "Unbekannt" zurück,
+        kann aber in den konkreten Fahrzeugklassen überschrieben werden.
+
+
+#### **3.3. Klasse `Auto`**
+
+Die Klasse `Auto` erbt von `Fahrzeug` und implementiert das Interface `Antrieb`.
+ Sie stellt die spezifischen Eigenschaften und das Verhalten für Autos bereit.
+
+
+- **Eigenschaften**:
+  - `anzahlSitze`: Die Anzahl der Sitze im Auto.
+
+
+- **Methoden**:
+  - `zeigeDetails()`: Zeigt die spezifischen Details des Autos, einschließlich der Marke, des Modells, des Baujahrs und der Anzahl der Sitze.
+  - `getAntriebsart()`: Gibt die Antriebsart des Autos zurück (z.B. "Benzin").
+
+
+#### **3.4. Klasse `Motorrad`**
+
+Die Klasse `Motorrad` erbt ebenfalls von `Fahrzeug` und implementiert das Interface `Antrieb`.
+    Sie spezifiziert die Eigenschaften und das Verhalten für Motorräder.
+
+
+- **Eigenschaften**:
+  - `zylinder`: Die Anzahl der Zylinder im Motorrad.
+
+
+- **Methoden**:
+  - `zeigeDetails()`: Zeigt die spezifischen Details des Motorrads, einschließlich der Marke, des Modells, des Baujahrs und der Zylinderanzahl.
+  - `getAntriebsart()`: Gibt die Antriebsart des Motorrads zurück (z.B. "Diesel").
+
+
+### **4. Klassendiagramm**
+
+Hier ist eine Übersicht des Klassendiagramms des Systems:
+
+```
+                 +--------------------+
+                 |     Antrieb        |
+                 +--------------------+
+                 | +getAntriebsart(): String |
+                 +--------------------+
+                          ^
+                          |
+          +----------------+----------------+
+          |                                 |
+  +---------------------+         +---------------------+
+  |      Fahrzeug       |         |       Auto          |
+  +---------------------+         +---------------------+
+  | -Marke: String      |         | -anzahlSitze: int   |
+  | -Modell: String     |         +---------------------+
+  | -Baujahr: int       |         | +zeigeDetails(): void|
+  +---------------------+         | +getAntriebsart(): String |
+  | +starteFahrzeug(): void |      +---------------------+
+  | +zeigeDetails(): void |                  ^
+  +---------------------+                   |
+          |                                  |
+   +--------------------+       +----------------------+
+   |      Motorrad      |       |       Lkw (erweiterbar) |
+   +--------------------+       +----------------------+
+   | -zylinder: int     |       | ...                  |
+   +--------------------+       +----------------------+
+   | +zeigeDetails(): void |
+   | +getAntriebsart(): String |
+   +--------------------+
+```
+
+
+
+### **5. Verwendung des Systems**
+
+Das System funktioniert mit einer Fahrzeugliste, in der Fahrzeuge unterschiedlicher Typen (Autos, Motorräder usw.) gespeichert werden.
+ Für jedes Fahrzeug werden die Details angezeigt und das Fahrzeug wird gestartet.
+
+  Das Beispiel zeigt, wie man Fahrzeuge erstellt und mit ihnen interagiert:
+
+```java
+public static void main(String[] args) {
+    ArrayList<Fahrzeug> fahrzeuge = new ArrayList<>();
+
+    // Fahrzeuge zur Liste hinzufügen
+    fahrzeuge.add(new Auto("BMW", "3er", 1956, 5));
+    fahrzeuge.add(new Motorrad("Mercedes", "SSA", 1976, 2));
+
+    // Fahrzeugdetails anzeigen und Fahrzeuge starten
+    for (Fahrzeug f : fahrzeuge) {
+        f.zeigeDetails();
+        f.starteFahrzeug();
+    }
+}
+```
+
+
+**Beispielausgabe:**
+```
+Fahrzeug: BMW 3er, Baujahr: 1956
+Antriebsart: Benzin
+Das Auto hat: 5 Sitze zur Verfügung.
+Das Fahrzeug startet.
+
+
+Fahrzeug: Mercedes SSA, Baujahr: 1976
+Antriebsart: Diesel
+Das Motorrad hat: 2 Zylinder.
+Das Fahrzeug startet.
+```
+
+
+### **6. Erweiterungsmöglichkeiten**
+
+Das Fahrzeug-Management-System ist so konzipiert, dass es leicht erweitert werden kann:
+
+- **Weitere Fahrzeugtypen:** Sie können weitere Fahrzeugtypen wie `Lkw` oder `Bus` hinzufügen,
+    indem Sie die abstrakte Klasse `Fahrzeug` erweitern und das Interface `Antrieb` implementieren.
+
+- **Erweiterte Antriebsarten:** Das Interface `Antrieb` kann erweitert werden, um auch Hybrid- oder Elektroantriebe zu unterstützen,
+    die von den Fahrzeugtypen zurückgegeben werden können.
+
+- **Weitere Details:** Die `zeigeDetails()`-Methode kann erweitert werden, um zusätzliche Fahrzeugmerkmale wie Farbe,
+    Preis oder Kilometerstand anzuzeigen.
+
+
+### **7. Fazit**
+
+Das **Fahrzeug-Management-System** stellt eine gut strukturierte Anwendung dar,
+ die zeigt, wie man **Abstraktion** und **Interfaces** in Java anwendet,
+  um eine flexible und erweiterbare Lösung für die Verwaltung von Fahrzeugen zu schaffen.
+
+   Es bietet eine Grundlage für das Verständnis von OOP-Konzepten wie Vererbung,
+    Polymorphismus und Abstraktion und lässt sich leicht erweitern, um zusätzliche Funktionalitäten zu integrieren.
+
+---

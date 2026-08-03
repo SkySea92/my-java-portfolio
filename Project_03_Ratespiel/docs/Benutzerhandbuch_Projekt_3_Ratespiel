@@ -1,0 +1,91 @@
+## Benutzerhandbuch für das Ratespiel-Programm
+
+### Einleitung
+
+Willkommen beim Ratespiel!
+
+ In diesem interaktiven Konsolenspiel haben Sie die Aufgabe, eine vom Computer zufällig generierte Zahl zwischen 1 und 100 zu erraten.
+ Das Spiel gibt Ihnen Hinweise, ob die gesuchte Zahl größer oder kleiner ist als Ihre Eingabe und verfolgt Ihre Punktzahl.
+  Wenn Sie die Zahl erraten, können Sie entscheiden, ob Sie das Spiel erneut spielen möchten.
+
+### Systemanforderungen
+
+- Java Runtime Environment (JRE) oder Java Development Kit (JDK) auf Ihrem Computer installiert
+- Ein Terminal oder eine Eingabeaufforderung, um das Programm auszuführen
+
+### Programm starten
+
+1. **Kompilieren**: Stellen Sie sicher, dass Sie den Java-Code erfolgreich kompiliert haben.
+2. **Ausführen**: Starten Sie das Programm, indem Sie den kompilierten Code in Ihrem Terminal oder Ihrer Eingabeaufforderung ausführen.
+
+### Programmanleitung
+
+1. **Begrüßung**:
+   - Beim Starten des Spiels begrüßt Sie das Programm und informiert Sie darüber, dass es eine Zahl zwischen 1 und 100 gewählt hat.
+
+2. **Zahl eingeben**:
+   - Das Programm fordert Sie auf, eine Zahl zwischen 1 und 100 einzugeben.
+   - Geben Sie Ihre Zahl ein und drücken Sie die `Enter`-Taste.
+
+3. **Hinweise erhalten**:
+   - **Wenn Ihre Zahl kleiner ist** als die gesuchte Zahl, informiert Sie das Programm, dass die gesuchte Zahl größer ist.
+   - **Wenn Ihre Zahl größer ist** als die gesuchte Zahl, informiert Sie das Programm, dass die gesuchte Zahl kleiner ist.
+   - **Wenn Sie die richtige Zahl erraten**, informiert Sie das Programm darüber, dass Sie gewonnen haben,
+        und zeigt die Anzahl Ihrer Versuche sowie Ihre Punktzahl an.
+
+4. **Fehlereingaben**:
+   - Wenn Sie eine Zahl außerhalb des Bereichs von 1 bis 100 eingeben, erhalten Sie eine Fehlermeldung und werden aufgefordert, eine neue Zahl einzugeben.
+   - Wenn Sie Text oder andere ungültige Eingaben machen, wird eine Fehlermeldung angezeigt und Sie müssen eine gültige Zahl eingeben.
+
+5. **Punktesystem**:
+   - Sie starten mit 100 Punkten.
+   - Bei jedem Fehlversuch wird Ihre Punktzahl um 10 Punkte reduziert.
+   - Die verbleibende Punktzahl wird Ihnen am Ende des Spiels angezeigt.
+
+6. **Wiederholung des Spiels**:
+   - Nach dem Erraten der Zahl fragt das Programm, ob Sie das Spiel erneut spielen möchten.
+   - Geben Sie `ja` ein, um das Spiel erneut zu starten.
+   - Geben Sie `nein` ein, um das Programm zu beenden.
+
+### Beispielablauf
+
+```
+Willkommen zum Ratespiel!
+
+Ich habe eine Zahl zwischen 1 und 100 gewählt. Kannst du sie erraten?
+
+Bitte geben Sie eine Zahl ein.
+50
+
+Die Zahl ist größer. Versuchen Sie es erneut.
+
+Bitte geben Sie eine Zahl ein.
+75
+
+Die Zahl ist kleiner. Versuchen Sie es erneut.
+
+Bitte geben Sie eine Zahl ein.
+60
+
+Glückwunsch! Du hast die Zahl 60 nach 3 Versuchen erraten.
+
+Deine Punktzahl: 70 Punkte.
+
+Möchtest du noch einmal spielen? (ja/nein)
+nein
+
+Danke fürs Spielen! Bis zum nächsten Mal.
+```
+
+### Fehlerbehebung
+
+- **Ungültige Eingaben**: Stellen Sie sicher, dass Sie nur Zahlen im Bereich von 1 bis 100 eingeben. Bei anderen Eingaben wird eine Fehlermeldung angezeigt.
+- **Programm startet nicht**: Überprüfen Sie, ob Sie das Programm korrekt kompiliert haben und dass Java auf Ihrem System installiert ist.
+
+### Kontakt
+
+Für Fragen oder Unterstützung wenden Sie sich bitte an den Entwickler oder das Support-Team, wenn vorhanden.
+
+---
+
+Das Benutzerhandbuch soll den Benutzern helfen, das Programm effektiv zu nutzen und die Hauptfunktionen sowie die Bedienung klar zu verstehen.
